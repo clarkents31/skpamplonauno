@@ -33,8 +33,8 @@
       <a href="index.html#about">About</a>
       <a href="index.html#officials">Opisyales</a>
       <a href="proyekto.html">Programa</a>
-      <a href="index.html#oportunidad">Oportunidad</a>
-      <a href="index.html#qualified">Qualified?</a>
+      <a href="#oportunidad">Oportunidad</a>
+      <a href="#qualified">Qualified?</a>
       <a href="balita.html">Balita</a>
       <a href="index.html#contact">Contact</a>
       <a class="nav-cta" href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">Sumali sa KK</a>
@@ -149,9 +149,10 @@
       </div>
     </div>
 
-    <div class="rq-fail" id="rqFail" hidden role="alert">
-      <h3>Hindi naipadala ang request</h3>
-      <p>May problema sa koneksyon. Kopyahin ang mga sagot mo sa ibaba at i-send sa amin, o subukan ulit mamaya.</p>
+    <div class="rq-fail" id="rqFail" hidden role="status">
+      <span class="rq-hand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span>
+      <h3 id="rqFailTitle">Handa na ang request mo</h3>
+      <p id="rqFailMsg">Isang hakbang na lang: i-send ang mga sagot mo sa SK team gamit ang alinman sa dalawang button sa ibaba.</p>
       <textarea id="rqFailText" readonly rows="9" aria-label="Ang mga sagot mo, handang kopyahin"></textarea>
       <div class="rq-done-btns">
         <button type="button" class="btn btn-outline" id="rqCopy">Kopyahin ang sagot</button>
@@ -182,11 +183,12 @@
         <ul>
           <li><a href="index.html#about">Tungkol sa SK</a></li>
           <li><a href="index.html#officials">Officials</a></li>
-          <li><a href="index.html#programs">Programs</a></li>
-          <li><a href="index.html#updates">Updates</a></li>
+          <li><a href="proyekto.html">Programs</a></li>
+          <li><a href="balita.html">Updates</a></li>
           <li><a href="index.html#serbisyo">Serbisyo</a></li>
-          <li><a href="index.html#oportunidad">Oportunidad</a></li>
-          <li><a href="index.html#qualified">Qualified?</a></li>
+          <li><a href="resume.html">Magpagawa ng r&eacute;sum&eacute;</a></li>
+          <li><a href="#oportunidad">Oportunidad</a></li>
+          <li><a href="#qualified">Qualified?</a></li>
           <li><a href="index.html#transparency">Transparency board</a></li>
           <li><a href="index.html#faq">Madalas itanong</a></li>
           <li><a href="index.html#register">Rehistro sa KK</a></li>
@@ -204,7 +206,7 @@
     </div>
     <div class="legal">
       <span>&copy; <span id="yr">2026</span> Sangguniang Kabataan of Barangay Pamplona Uno.</span>
-      <span>Ang mga nasa bracket ay placeholder pa. Huling na-update: <time id="updated" datetime="2026-12-11">11 Disyembre 2026</time>.</span>
+      <span>Huling na-update: <time id="updated" datetime="2026-12-11">11 Disyembre 2026</time>.</span>
     </div>
   </div>
 </footer>

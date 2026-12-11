@@ -1075,3 +1075,25 @@
 
   /* keep focused fields and anchors clear of the sticky header */
   input,select,textarea,summary,.field,.gal,.bpost,.tile,[id]{scroll-margin-top:96px}
+
+  /* the résumé form must never sit under the floating chat button */
+  .rq-wrap{padding-bottom:var(--sp-7)}
+  @media (max-width:620px){
+    .rq-wrap{padding-bottom:104px}
+  }
+  .rq-hand{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;margin:0 auto var(--sp-3);
+    background:var(--blue-50);color:var(--blue-700);border:2px solid var(--border-strong)}
+  .rq-hand svg{width:28px;height:28px}
+  .rq-fail{border-color:var(--border)}
+  .rq-fail h3{color:var(--ink)}
+  [data-theme="dark"] .rq-fail h3{color:var(--ink)}
+  .rq-fail.is-error{border-color:#fca5a5}
+  .rq-fail.is-error h3{color:#b91c1c}
+  [data-theme="dark"] .rq-fail.is-error h3{color:#fca5a5}
+  .rq-fail.is-error .rq-hand{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+  [data-theme="dark"] .rq-fail.is-error .rq-hand{background:#2a1416}
+
+  /* consent is a real tap target on a phone */
+  .consent{padding:10px 0}
+  .consent input{width:26px;height:26px}
+  .consent label{padding:4px 0;cursor:pointer}

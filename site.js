@@ -961,9 +961,14 @@
       fd.append('email', rqForm.email.value.trim());
       fd.append('pumayag', 'Oo');
 
-      function failed(){
+      function failed(isError){
         rqForm.hidden = true;
         rqFail.hidden = false;
+        rqFail.classList.toggle('is-error', !!isError);
+        if (isError) {
+          document.getElementById('rqFailTitle').textContent = 'Hindi naipadala ang request';
+          document.getElementById('rqFailMsg').textContent = 'May problema sa koneksyon, pero nandito pa ang mga sagot mo. I-send ito sa amin gamit ang button sa ibaba, o subukan ulit mamaya.';
+        }
         document.getElementById('rqFailText').value = rqSummary();
         document.getElementById('rqMail').href = 'mailto:sangguniangkabataanp1@gmail.com'
           + '?subject=' + encodeURIComponent('Request ng résumé - ' + rqForm.pangalan.value.trim())
@@ -971,7 +976,7 @@
         rqFail.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
       }
 
-      if (RQ_ENDPOINT.indexOf('http') !== 0) { failed(); return; }
+      if (RQ_ENDPOINT.indexOf('http') !== 0) { failed(false); return; }
 
       fetch(RQ_ENDPOINT, { method:'POST', body: fd })
         .then(function(r){ if (!r.ok) throw new Error('bad status'); return r.text(); })
@@ -980,7 +985,7 @@
           rqDone.hidden = false;
           rqDone.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
         })
-        .catch(failed);
+        .catch(function(){ failed(true); });
     });
 
     var rqCopy = document.getElementById('rqCopy');

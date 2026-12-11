@@ -7,7 +7,8 @@ HDR=idx[idx.index('<header class="site">'):idx.index('</header>')+len('</header>
 FTR=idx[idx.index('<footer class="site">'):idx.index('</footer>')+len('</footer>')]
 SECTIONS=['about','photos','officials','serbisyo','transparency','contact','register','faq','updates','programs']
 PAGEFOR={'updates':'balita.html','programs':'proyekto.html'}
-for page in ['balita.html','proyekto.html']:
+# resume.html is linked by file name from the footer, so it needs no anchor mapping
+for page in ['balita.html','proyekto.html','resume.html']:
     src=open(page,encoding='utf-8').read()
     h,f=HDR,FTR
     for a in SECTIONS:
