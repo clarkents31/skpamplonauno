@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Magpagawa ng r&eacute;sum&eacute; &mdash; SK Pamplona Uno</title>
-<meta name="claude:search" content="Resume request service page for the Sangguniang Kabataan of Barangay Pamplona Uno. A young resident fills in five short fields about their name, target job, education, achievements and email, and the SK team writes the resume draft for them to review. Warm conversational Filipino, mobile-first form in the site's blue and gold styling, with a privacy note and consent checkbox.">
-<meta name="description" content="Ikuwento mo ang iyong pag-aaral at mga nagawa. Gagawa ang SK Pamplona Uno ng draft ng résumé na puwede mong i-review. Libre at para sa mga KK member.">
+<meta name="claude:search" content="Free resume builder for young residents of Barangay Pamplona Uno, run by their Sangguniang Kabataan. A resident fills in seven sections covering contact details, target job, education, work experience, training, skills and character references, optionally adds a photo, and the page generates a finished English-language PDF resume in the browser for immediate download. Taglish form copy, mobile-first, with a privacy note and consent checkbox.">
+<meta name="description" content="Punan ang form at gagawa agad ang website ng résumé mo sa PDF, handa nang i-download. Libre para sa mga kabataan ng Barangay Pamplona Uno.">
 <meta name="theme-color" content="#1b3a8f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SK Pamplona Uno">
 <meta property="og:title" content="Magpagawa ng résumé — SK Pamplona Uno">
-<meta property="og:description" content="Okay lang kahit first time mong mag-apply. Gagawa ang SK team ng draft ng résumé para sa'yo.">
+<meta property="og:description" content="Okay lang kahit first time mong mag-apply. Punan ang form at ma-download mo agad ang résumé mo sa PDF.">
 <meta property="og:image" content="sk-logo.png">
 <link rel="icon" href="sk-logo.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.18/index.css">
@@ -85,7 +85,7 @@
       Bumalik sa home
     </a>
     <h1>Gagawa kami ng r&eacute;sum&eacute; para sa&rsquo;yo</h1>
-    <p>First time mong mag-apply? Ikuwento mo lang ang iyong pag-aaral, mga nagawa at skills. Kami na ang gagawa ng draft at ipapadala namin ito sa&rsquo;yo para ma-review. Okay lang kahit wala ka pang work experience.</p>
+    <p>First time mong mag-apply? Ikuwento mo lang ang iyong pag-aaral, mga nagawa at skills. Gagawin agad ng website ang r&eacute;sum&eacute; mo sa PDF &mdash; walang hintayan, i-download mo na lang. Okay lang kahit wala ka pang work experience.</p>
   </div>
   <svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 40c160 28 320 36 480 24s320-44 480-40 240 28 480 36v12H0z" fill="var(--bg)"/>
@@ -98,8 +98,8 @@
 
     <ol class="rq-steps">
       <li><b>1</b><span>Punan ang form na ito</span></li>
-      <li><b>2</b><span>Gagawa ang SK team ng draft</span></li>
-      <li><b>3</b><span>I-review mo, tapos final PDF</span></li>
+      <li><b>2</b><span>Gagawa agad ng PDF ang website</span></li>
+      <li><b>3</b><span>I-download at i-print</span></li>
     </ol>
 
     <div class="rq-save" id="rqSave" hidden role="status"></div>
@@ -109,6 +109,11 @@
         <h3>Pakitingnan ang mga ito</h3>
         <ul id="rqErrList"></ul>
       </div>
+
+      <p class="rq-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm0 7.6v5.2M12 7.9h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span><b>Isulat sa English ang mga sagot mo.</b> English ang r&eacute;sum&eacute; na lalabas, kasi iyon ang inaasahan ng mga employer sa Pilipinas. Taglish ang form para maintindihan mo, pero kung ano ang i-type mo, iyon ang mapupunta sa PDF.</span>
+      </p>
 
       <!-- 1. contact block: a resume cannot be written without these -->
       <fieldset class="rq-sec">
@@ -129,7 +134,7 @@
           <div class="field">
             <label for="rqEmail">Email address <span class="req" aria-hidden="true">*</span></label>
             <input id="rqEmail" name="email" type="email" autocomplete="email" required aria-describedby="h-rqEmail e-rqEmail">
-            <p class="hint" id="h-rqEmail">Dito rin namin ipapadala ang draft.</p>
+            <p class="hint" id="h-rqEmail">Ilalagay ito sa r&eacute;sum&eacute; mo, kaya gamitin ang email na binubuksan mo.</p>
             <p class="err" id="e-rqEmail"></p>
           </div>
           <div class="field full">
@@ -161,7 +166,7 @@
           <div class="field full">
             <label for="rqJob">Trabaho o internship na gusto mong applyan</label>
             <input id="rqJob" name="trabaho" type="text" aria-describedby="h-rqJob">
-            <p class="hint" id="h-rqJob">Halimbawa: service crew, sales assistant o office intern. Okay lang kung hindi ka pa sigurado &mdash; gagawa kami ng pangkalahatang r&eacute;sum&eacute;.</p>
+            <p class="hint" id="h-rqJob">Isulat sa English, hal. Service Crew, Sales Assistant o Office Intern. Okay lang kung hindi ka pa sigurado &mdash; gagawa pa rin ng pangkalahatang r&eacute;sum&eacute;.</p>
           </div>
           <div class="field full">
             <label for="rqAvail">Kailan ka puwedeng magsimula?</label>
@@ -213,18 +218,18 @@
           <div class="field full">
             <label for="rqSkills">Ano ang kaya mong gawin? <span class="req" aria-hidden="true">*</span></label>
             <textarea id="rqSkills" name="skills" required aria-describedby="h-rqSkills e-rqSkills"></textarea>
-            <p class="hint" id="h-rqSkills">Halimbawa: Microsoft Word at Excel, Canva, pag-aayos ng cellphone, pagluluto, cashiering, customer service, pagmamaneho (may lisensya), social media posting.</p>
+            <p class="hint" id="h-rqSkills">Isulat sa English, paghiwalayin ng comma. Halimbawa: Microsoft Word and Excel, Canva, cellphone repair, cooking, cashiering, customer service, driving (with license), social media posting.</p>
             <p class="err" id="e-rqSkills"></p>
           </div>
           <div class="field full">
             <label for="rqLang">Mga wikang kaya mong gamitin</label>
             <input id="rqLang" name="wika" type="text" value="Filipino, English" aria-describedby="h-rqLang">
-            <p class="hint" id="h-rqLang">Idagdag kung may iba pa, hal. Bisaya, Ilocano, Japanese.</p>
+            <p class="hint" id="h-rqLang">Isulat sa English, hal. Filipino (native), English (conversational), Bisaya.</p>
           </div>
           <div class="field full">
             <label for="rqAchieve">Achievements, volunteer work o organisasyon</label>
             <textarea id="rqAchieve" name="achievements" aria-describedby="h-rqAchieve"></textarea>
-            <p class="hint" id="h-rqAchieve">Halimbawa: With Honors noong Grade 12, SSG officer, nag-volunteer sa clean-up drive ng barangay, team captain sa SK League, nag-organise ng school project.</p>
+            <p class="hint" id="h-rqAchieve">Isulat sa English, isa bawat linya. Halimbawa: With Honors, Grade 12 &middot; SSG Officer &middot; Volunteer, barangay clean-up drive &middot; Team captain, SK League.</p>
           </div>
         </div>
       </fieldset>
@@ -238,12 +243,12 @@
       </fieldset>
 
       <div class="rq-privacy">
-        <p><b>Tungkol sa impormasyon mo.</b> Ang mga sagot mo ay gagamitin lamang ng SK Pamplona Uno para gawin at ipadala ang draft ng r&eacute;sum&eacute; mo. Ang SK team lang ang makakakita nito. Hindi namin hinihingi ang ID number, birthday, kumpletong address, o litrato &mdash; hindi na ito kailangan ng karamihan sa mga employer ngayon.</p>
+        <p><b>Tungkol sa impormasyon mo.</b> Ang r&eacute;sum&eacute; mo ay ginagawa dito mismo sa browser mo, at ang litrato mo ay hindi umaalis sa device mo &mdash; direkta itong nilalagay sa PDF. Hindi namin hinihingi ang ID number, birthday o kumpletong address, dahil hindi na ito kailangan ng karamihan sa mga employer ngayon. <span id="rqSendNote" hidden>Ang mga sagot mo (hindi kasama ang litrato) ay ipinapadala sa SK Pamplona Uno para may record ng request mo at matulungan ka kung may kailangan ka pa.</span></p>
       </div>
 
       <div class="consent">
         <input id="rqConsent" name="pumayag" type="checkbox" required aria-describedby="e-rqConsent">
-        <label for="rqConsent">Nauunawaan kong gagamitin ng SK Pamplona Uno ang mga sagot ko para gawin at ipadala sa akin ang draft ng r&eacute;sum&eacute; ko. <span class="req" aria-hidden="true">*</span></label>
+        <label for="rqConsent">Nauunawaan kong gagamitin ng SK Pamplona Uno ang mga sagot ko para sa libreng r&eacute;sum&eacute; service na ito. <span class="req" aria-hidden="true">*</span></label>
       </div>
       <p class="err" id="e-rqConsent"></p>
 
@@ -278,10 +283,10 @@
     <template id="tplWork">
       <div class="rep-item">
         <div class="fields">
-          <div class="field"><label>Posisyon o ginawa</label><input type="text" data-k="posisyon" placeholder="hal. service crew"></div>
-          <div class="field"><label>Saan</label><input type="text" data-k="saan" placeholder="hal. tindahan ng pamilya"></div>
-          <div class="field"><label>Kailan</label><input type="text" data-k="kailan" placeholder="hal. Hunyo 2024&ndash;ngayon"></div>
-          <div class="field full"><label>Ano ang ginawa mo doon?</label><textarea data-k="ginawa" rows="2" placeholder="hal. nag-asikaso ng customer, naglista ng benta araw-araw"></textarea></div>
+          <div class="field"><label>Posisyon o ginawa</label><input type="text" data-k="posisyon" placeholder="hal. Service Crew"></div>
+          <div class="field"><label>Saan</label><input type="text" data-k="saan" placeholder="hal. Family sari-sari store"></div>
+          <div class="field"><label>Kailan</label><input type="text" data-k="kailan" placeholder="hal. June 2024 &ndash; Present"></div>
+          <div class="field full"><label>Ano ang ginawa mo doon?</label><textarea data-k="ginawa" rows="2" placeholder="hal. Served customers at the counter and recorded daily sales"></textarea></div>
         </div>
         <button type="button" class="rep-del">Alisin</button>
       </div>
@@ -301,8 +306,8 @@
     <template id="tplRef">
       <div class="rep-item">
         <div class="fields">
-          <div class="field"><label>Pangalan</label><input type="text" data-k="pangalan" placeholder="hal. Gng. Maria Santos"></div>
-          <div class="field"><label>Posisyon at saan</label><input type="text" data-k="posisyon" placeholder="hal. Guro, Pamplona Uno NHS"></div>
+          <div class="field"><label>Pangalan</label><input type="text" data-k="pangalan" placeholder="hal. Ms. Maria Santos"></div>
+          <div class="field"><label>Posisyon at saan</label><input type="text" data-k="posisyon" placeholder="hal. Teacher, Pamplona Uno NHS"></div>
           <div class="field full"><label>Contact number o email</label><input type="text" data-k="contact" placeholder="hal. 0917 123 4567"></div>
         </div>
         <button type="button" class="rep-del">Alisin</button>
@@ -318,7 +323,7 @@
     <div class="rq-ready" id="rqReady" hidden>
       <span class="qres-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></span>
       <h2>Handa na ang r&eacute;sum&eacute; mo!</h2>
-      <p>I-download ang PDF sa ibaba. Naipadala rin namin ang mga sagot mo sa SK team &mdash; kung may gusto kang ipaayos o ipadagdag, i-message lang kami.</p>
+      <p>I-download ang PDF sa ibaba. English ito, gaya ng inaasahan ng mga employer. Kung may gusto kang ipaayos, balikan mo lang ang form o i-message kami.</p>
       <div class="rq-done-btns">
         <button type="button" class="btn btn-primary" id="rqDl">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>
@@ -338,7 +343,7 @@
     <div class="rq-done" id="rqDone" hidden role="status">
       <span class="qres-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></span>
       <h2>Salamat! Natanggap namin ang request mo.</h2>
-      <p>Ipapadala ng SK team ang draft sa email na ibinigay mo. Mababasa mo muna ito at puwede kang humiling ng pagbabago bago namin ihanda ang final PDF.</p>
+      <p>Nasa SK team na ang request mo. Kung may gusto kang ipaayos sa r&eacute;sum&eacute; mo, i-message lang kami sa Facebook o balikan ang form.</p>
       <div class="rq-done-btns">
         <a class="btn btn-outline" href="index.html">Bumalik sa home</a>
         <a class="btn btn-outline" href="https://www.facebook.com/SKKTPP2018" target="_blank" rel="noopener">Sundan kami sa Facebook</a>

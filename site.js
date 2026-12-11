@@ -936,6 +936,12 @@
   if (rqForm) {
     /* Apps Script web app that appends a row to the council's private Sheet. */
     var RQ_ENDPOINT = 'RESUME_ENDPOINT_PENDING';
+
+    /* the record-keeping sentence is only true once the endpoint is wired up */
+    (function(){
+      var n = document.getElementById('rqSendNote');
+      if (n && RQ_ENDPOINT.indexOf('http') === 0) n.hidden = false;
+    })();
     var DRAFT_KEY = 'skp1-resume-draft';
 
     var rqErr = document.getElementById('rqErr');
@@ -1113,6 +1119,33 @@
       return full;                       /* genuinely long: keep it full size */
     }
 
+    /* the form speaks Taglish so residents understand it; the résumé that
+       comes out has to be English, which is what PH employers expect */
+    var PDF_EN = {
+      'Kahit anong oras / immediately available': 'Immediately available',
+      'Pagkatapos ng klase o weekends lang': 'Available after class hours and on weekends',
+      'Sa susunod na buwan': 'Available starting next month',
+      'Pagkatapos mag-graduate': 'Available after graduation',
+      'Nakapagtapos': 'Graduated',
+      'Nag-aaral pa': 'Currently enrolled',
+      'Natigil muna': 'Studies on hold'
+    };
+    function en(v){ return PDF_EN[String(v || '').trim()] || v; }
+
+    /* dates are a closed vocabulary, so these are safe to put into English */
+    var PDF_MONTHS = {
+      enero:'January', pebrero:'February', marso:'March', abril:'April', mayo:'May',
+      hunyo:'June', hulyo:'July', agosto:'August', setyembre:'September', septyembre:'September',
+      oktubre:'October', nobyembre:'November', disyembre:'December',
+      kasalukuyan:'Present', ngayon:'Present', hanggang:'\u2013'
+    };
+    function enDate(v){
+      return String(v || '').replace(/[A-Za-zÀ-ÿ]+/g, function(w){
+        var hit = PDF_MONTHS[w.toLowerCase()];
+        return hit || w;
+      }).replace(/\s{2,}/g, ' ').trim();
+    }
+
     function renderResume(d, s){
       var JS = window.jspdf && window.jspdf.jsPDF;
       if (!JS) return null;
@@ -1269,35 +1302,35 @@
 
       /* ---------- content ---------- */
       if (d.trabaho || d.availability) {
-        heading('Layunin');
-        body((d.trabaho ? 'Naghahanap ng posisyon bilang ' + d.trabaho + '.' : 'Naghahanap ng trabaho o internship.')
-          + (d.availability ? ' ' + d.availability + '.' : ''));
+        heading('Objective');
+        body((d.trabaho ? 'Seeking a position as ' + d.trabaho + '.' : 'Seeking a job or internship opportunity.')
+          + (d.availability ? ' ' + en(d.availability) + '.' : ''));
       }
 
       if (rows.noWork) {
-        heading('Karanasan sa trabaho');
-        body('Wala pang pormal na karanasan sa trabaho.');
+        heading('Work experience');
+        body('No formal work experience yet.');
       } else if ((rows.work || []).length) {
-        heading('Karanasan sa trabaho');
-        rows.work.forEach(function(r){ entry(r.posisyon || r.saan, r.posisyon ? r.saan : '', r.kailan, r.ginawa); });
+        heading('Work experience');
+        rows.work.forEach(function(r){ entry(r.posisyon || r.saan, r.posisyon ? r.saan : '', enDate(r.kailan), r.ginawa); });
       }
 
       if ((rows.educ || []).length) {
-        heading('Edukasyon');
+        heading('Education');
         rows.educ.forEach(function(r){
-          entry(r.level || r.school, join([r.level ? r.school : '', r.status]), r.taon, '');
+          entry(r.level || r.school, join([r.level ? r.school : '', en(r.status)]), enDate(r.taon), '');
         });
       }
 
       if ((rows.train || []).length) {
-        heading('Training at certificate');
-        rows.train.forEach(function(r){ entry(r.pangalan, r.saan, r.taon, ''); });
+        heading('Training and certifications');
+        rows.train.forEach(function(r){ entry(r.pangalan, r.saan, enDate(r.taon), ''); });
       }
 
       var skills = d.skills ? d.skills.split(/[,\n]/).map(function(t){ return t.trim(); }).filter(Boolean) : [];
       if (skills.length) { heading('Skills'); twoCol(skills); }
-      if (d.wika) { heading('Mga wika'); body(d.wika); }
-      if (d.achievements) { heading('Achievements at volunteer work'); bullets(lines(d.achievements)); }
+      if (d.wika) { heading('Languages'); body(d.wika); }
+      if (d.achievements) { heading('Achievements and volunteer work'); bullets(lines(d.achievements)); }
       if ((rows.ref || []).length) { heading('Character references'); refs(rows.ref); }
 
       /* ---------- footer on every page ---------- */
@@ -1306,8 +1339,8 @@
         doc.setPage(p);
         stroke(P_HAIR); doc.setLineWidth(0.8); doc.line(M, H - 46, W - M, H - 46);
         font('normal', 7.5); ink(P_MUTED);
-        doc.text('Ginawa sa skpamplonauno.com  ·  Sangguniang Kabataan ng Barangay Pamplona Uno', M, H - 34);
-        if (pages > 1) doc.text('Pahina ' + p + ' ng ' + pages, W - M, H - 34, { align:'right' });
+        doc.text('Prepared at skpamplonauno.com  ·  Sangguniang Kabataan ng Barangay Pamplona Uno', M, H - 34);
+        if (pages > 1) doc.text('Page ' + p + ' of ' + pages, W - M, H - 34, { align:'right' });
       }
       return doc;
     }

@@ -1199,3 +1199,14 @@
     nav.main .dd-t{font-size:16px}
     nav.main .dd-s{font-size:13px}
   }
+
+  /* notice at the top of the résumé form */
+  .rq-note{
+    display:flex;gap:11px;align-items:flex-start;margin:0 0 var(--sp-4);
+    padding:14px 16px;border-radius:14px;
+    background:var(--amber-50);border:1px solid #fde68a;
+    font-size:14.5px;line-height:1.55;color:var(--ink)
+  }
+  .rq-note svg{width:20px;height:20px;flex:none;margin-top:1px;color:#a16207}
+  [data-theme="dark"] .rq-note{background:rgba(234,179,8,.10);border-color:rgba(234,179,8,.32)}
+  [data-theme="dark"] .rq-note svg{color:#f0c552}
