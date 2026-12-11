@@ -1043,3 +1043,35 @@
   .svc-feature .svc-n{display:none}
   .svc-btn{width:100%;margin-top:var(--sp-4)}
   .svc-note{font-size:12.6px;color:var(--muted);margin-top:9px;text-align:center}
+
+  /* ---------- résumé request form ---------- */
+  .rq-wrap{max-width:680px}
+  .rq-steps{list-style:none;counter-reset:none;margin:0 0 var(--sp-5);padding:0;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-3)}
+  .rq-steps li{display:grid;justify-items:center;text-align:center;gap:8px;background:var(--card);
+    border:1px solid var(--border);border-radius:var(--r-md);padding:var(--sp-3) var(--sp-2);box-shadow:var(--shadow-sm)}
+  .rq-steps b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:var(--blue-700);color:#fff;font-size:14px;font-weight:800}
+  .rq-steps span{font-size:12.8px;color:var(--muted);font-weight:700;line-height:1.4}
+  .rq-privacy{grid-column:1/-1;background:var(--blue-50);border:1px solid var(--border-strong);
+    border-radius:var(--r-md);padding:var(--sp-3) var(--sp-4)}
+  .rq-privacy p{font-size:13.8px;color:var(--ink-soft);line-height:1.6}
+  .rq-privacy b{color:var(--ink)}
+  .rq-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .rq-done,.rq-fail{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);
+    padding:var(--sp-6) var(--sp-5);box-shadow:var(--shadow-md);text-align:center}
+  .rq-done[hidden],.rq-fail[hidden]{display:none}
+  .rq-done h2{font-size:1.4rem;margin-bottom:var(--sp-3)}
+  .rq-done p,.rq-fail p{color:var(--muted);font-size:15.2px;max-width:46ch;margin-inline:auto}
+  .rq-done-btns{display:flex;flex-wrap:wrap;gap:var(--sp-3);justify-content:center;margin-top:var(--sp-5)}
+  .rq-fail{border-color:#fca5a5}
+  .rq-fail h3{font-size:1.2rem;margin-bottom:var(--sp-2);color:#b91c1c}
+  [data-theme="dark"] .rq-fail h3{color:#fca5a5}
+  .rq-fail textarea{margin-top:var(--sp-4);text-align:left}
+  @media (max-width:520px){
+    .rq-steps{grid-template-columns:1fr}
+    .rq-steps li{grid-template-columns:auto 1fr;justify-items:start;text-align:left;align-items:center}
+  }
+
+  /* keep focused fields and anchors clear of the sticky header */
+  input,select,textarea,summary,.field,.gal,.bpost,.tile,[id]{scroll-margin-top:96px}
