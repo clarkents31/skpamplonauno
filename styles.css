@@ -1002,3 +1002,17 @@
   .wave path{animation:waveDrift 14s ease-in-out infinite}
   @keyframes waveDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(-26px)}}
   @media (prefers-reduced-motion:reduce){ .wave path{animation:none} }
+
+  /* ---------- opportunities ---------- */
+  .opp{display:flex;flex-direction:column}
+  .opp-top{display:flex;flex-direction:column;gap:9px;margin-bottom:var(--sp-3)}
+  .opp-tag{align-self:flex-start;font-size:11.4px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:#fff;background:var(--blue-700);border-radius:999px;padding:4px 12px}
+  .opp-tag-b{background:var(--green-600)}
+  .opp-tag-c{background:#a16207}
+  .opp h3{font-size:1.08rem;margin-bottom:0;line-height:1.3}
+  .opp > p{color:var(--muted);font-size:14.6px}
+  .opp-how{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--border);
+    font-size:14px;color:var(--ink-soft)}
+  .opp-how b{color:var(--ink)}
+  .opp .svc-link{margin-top:auto;padding-top:var(--sp-2)}
