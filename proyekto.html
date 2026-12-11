@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programa at proyekto &mdash; SK Pamplona Uno</title>
+<meta name="claude:search" content="Projects page for the Sangguniang Kabataan of Barangay Pamplona Uno in Las Pinas City. Visitors browse the youth council's ten programs, including fire extinguisher distribution, college cash assistance, school supplies, free printing, the SK sports league and a Mobile Legends tournament, each with who it is for and how to join. Filter chips by category and a photo slot per project, in the same civic blue and amber design as the main site.">
+<meta name="description" content="Lahat ng programa at proyekto ng Sangguniang Kabataan ng Barangay Pamplona Uno — kung para kanino at paano makakasali.">
+<meta name="theme-color" content="#1b3a8f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SK Pamplona Uno">
+<meta property="og:title" content="Programa at proyekto — SK Pamplona Uno">
+<meta property="og:description" content="Lahat ng programa at proyekto ng SK Pamplona Uno, at kung paano makakasali ang bawat KK member.">
+<meta property="og:image" content="sk-logo.png">
+<link rel="icon" href="sk-logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.18/index.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img class="seal-img" src="sk-logo.png" alt="Sangguniang Kabataan of Pamplona Uno official logo" width="52" height="52">
+      <span class="brand-name">SK Pamplona Uno</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navMain" aria-label="Open navigation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="main" id="navMain" aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#photos">Litrato</a>
+      <a href="index.html#officials">Opisyales</a>
+      <a href="proyekto.html" aria-current="page">Programa</a>
+      <a href="index.html#serbisyo">Serbisyo</a>
+      <a href="#qualified">Qualified?</a>
+      <a href="balita.html">Balita</a>
+      <a href="index.html#transparency">Transparency</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-cta" href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">Sumali sa KK</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Palitan ang tema" title="Palitan ang tema">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="btn btn-primary" href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      Sumali sa KK
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="pagehead">
+  <div class="aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="crumb" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      Bumalik sa home
+    </a>
+    <h1>Programa at proyekto</h1>
+    <p>Sampung proyekto ng SK Pamplona Uno &mdash; kung para kanino, at kung paano ka makakasali o makakakuha.</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40c160 28 320 36 480 24s320-44 480-40 240 28 480 36v12H0z" fill="var(--bg)"/>
+  </svg>
+</section>
+
+<section class="sec">
+  <span class="glow glow-a" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="proj-tools">
+      <div class="chips" role="group" aria-label="Salain ang proyekto ayon sa kategorya">
+        <button type="button" class="chip is-on" data-pf="all" aria-pressed="true">Lahat <span class="chip-n">10</span></button>
+        <button type="button" class="chip" data-pf="edukasyon" aria-pressed="false">Edukasyon <span class="chip-n">4</span></button>
+        <button type="button" class="chip" data-pf="isports" aria-pressed="false">Isports <span class="chip-n">1</span></button>
+        <button type="button" class="chip" data-pf="esports" aria-pressed="false">Esports <span class="chip-n">1</span></button>
+        <button type="button" class="chip" data-pf="kaligtasan" aria-pressed="false">Kaligtasan <span class="chip-n">1</span></button>
+        <button type="button" class="chip" data-pf="kalikasan" aria-pressed="false">Kalikasan <span class="chip-n">1</span></button>
+        <button type="button" class="chip" data-pf="kabuhayan" aria-pressed="false">Kabuhayan <span class="chip-n">1</span></button>
+        <button type="button" class="chip" data-pf="komunidad" aria-pressed="false">Komunidad <span class="chip-n">1</span></button>
+      </div>
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="pSearch">Maghanap ng proyekto</label>
+        <input id="pSearch" type="search" placeholder="Maghanap ng proyekto&hellip;" autocomplete="off">
+      </div>
+    </div>
+    <p class="result-count" id="pCount" role="status" aria-live="polite"></p>
+
+    <div class="plist" id="pList">
+      <article class="pcard" id="fire-extinguisher" data-cat="kaligtasan">
+        <div class="pcard-media">
+          <div class="gal-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <b>Litrato ng proyekto</b>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="tile-top">
+            <span class="ico ico-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 12.5 11 14l3.5-3.5"/></svg></span>
+            <span class="status st-live"><span class="st-dot" aria-hidden="true"></span>Patuloy</span>
+          </div>
+          <h2>Fire Extinguisher Distribution</h2>
+          <p class="pcard-desc">Pamimigay ng fire extinguisher sa mga tahanan at pasilidad ng barangay para mas handa ang komunidad sa sunog.</p>
+          <ul class="pcard-list">
+            <li>Para kanino: mga tahanan at pasilidad sa loob ng Barangay Pamplona Uno.</li>
+            <li>Paano: dumaan sa barangay hall o tumawag sa (02) 8403 1882 para sa listahan.</li>
+            <li>[Ilagay ang schedule ng distribution at kung ilan ang available.]</li>
+          </ul>
+          <div class="tile-foot"><span class="pill">Kaligtasan</span></div>
+        </div>
+      </article>
+      <article class="pcard" id="cash-assistance" data-cat="edukasyon">
+        <div class="pcard-media">
+          <div class="gal-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <b>Litrato ng proyekto</b>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="tile-top">
+            <span class="ico ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg></span>
+            <span class="status st-live"><span class="st-dot" aria-hidden="true"></span>Patuloy</span>
+          </div>
+          <h2>Cash Assistance para sa Kolehiyo</h2>
+          <p class="pcard-desc">Tulong pinansyal para sa mga kabataang nag-aaral sa kolehiyo mula sa Barangay Pamplona Uno.</p>
+          <ul class="pcard-list">
+            <li>Para kanino: KK member na naka-enroll sa kolehiyo.</li>
+            <li>Dalhin: certificate of enrollment, valid ID, at proof of residency.</li>
+            <li>[Ilagay ang halaga, deadline ng aplikasyon, at kung ilang beses kada taon.]</li>
+          </ul>
+          <div class="tile-foot"><span class="pill">Edukasyon</span></div>
+        </div>
+      </article>
+      <article class="pcard" id="school-supplies" data-cat="edukasyon">
+        <div class="pcard-media">
+          <div class="gal-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <b>Litrato ng proyekto</b>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="tile-top">
+            <span class="ico ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg></span>
+            <span class="status st-live"><span class="st-dot" aria-hidden="true"></span>Patuloy</span>
+          </div>
+          <h2>School Supplies Distribution</h2>
+          <p class="pcard-desc">Pamimigay ng school supplies sa mga mag-aaral ng barangay bago magsimula ang pasukan.</p>
+          <ul class="pcard-list">
+            <li>Para kanino: mga mag-aaral na residente ng Pamplona Uno.</li>
+            <li>Paano: abangan ang anunsyo ng schedule sa aming Facebook page at dito sa website.</li>
+            <li>[Ilagay ang listahan ng laman ng kit at ang mga petsa.]</li>
+          </ul>
+          <div class="tile-foot"><span class="pill">Edukasyon</span></div>
+        </div>
+      </article>
+      <article class="pcard" id="libreng-print" data-cat="edukasyon">
+        <div class="pcard-media">
+          <div class="gal-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <b>Litrato ng proyekto</b>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="tile-top">
+            <span class="ico ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg></span>
+            <span class="status st-live"><span class="st-dot" aria-hidden="true"></span>Patuloy</span>
+          </div>
+          <h2>Libreng Unlimited Print</h2>
+          <p class="pcard-desc">Walang bayad at walang limitasyong printing para sa mga requirement ng mga estudyante.</p>
+          <ul class="pcard-list">
+            <li>Para kanino: lahat ng estudyanteng KK member.</li>
+            <li>Dalhin: ang file mo sa USB, o i-send muna bago pumunta.</li>
+            <li>[Ilagay ang oras ng serbisyo at ang lokasyon ng printer.]</li>
+          </ul>
+          <div class="tile-foot"><span class="pill">Edukasyon</span></div>
+        </div>
+      </article>
+      <article class="pcard" id="book-distribution" data-cat="edukasyon">
+        <div class="pcard-media">
+          <div class="gal-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <b>Litrato ng proyekto</b>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="tile-top">
+            <span class="ico ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5"/></svg></span>
+            <span class="status st-live"><span class="st-dot" aria-hidden="true"></span>Patuloy</span>
+          </div>
+          <h2>Book Distribution</h2>
+          <p class="pcard-desc">Pamimigay ng libro sa mga mag-aaral upang mapalawak ang access sa babasahin.</p>
+          <ul class="pcard-list">
+            <li>Para kanino: mga mag-aaral at pamilya sa barangay.</li>
+            <li>[Ilagay ang uri ng libro, ang schedule, at kung paano makakakuha.]</li>
+          </ul>
+          <div class="tile-foot"><span class="pill">Edukasyon</span></div>
+        </div>
+      </article>
+      <article class="pcard" id="sk-league" data-cat="isports">
+        <div class="pcard-media">
+          <div class="gal-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <b>Litrato ng proyekto</b>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="tile-top">
+            <span class="ico ico-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M3.5 9h17M3.5 15h17"/></svg></span>
+            <span class="status st-live"><span class="st-dot" aria-hidden="true"></span>Patuloy</span>
+          </div>
+          <h2>SK Sports at Barangay League</h2>
+          <p class="pcard-desc">Ang palakasan at barangay league ng SK, kasama ang SK League Championship.</p>
+          <ul class="pcard-list">
+            <li>Para kanino: lahat ng KK member, bilang team o indibidwal.</li>
+            <li>Paano sumali: magparehistro kapag inanunsyo ang bagong season.</li>
+            <li>[Ilagay ang mga division, venue, at schedule ng laro.]</li>
+          </ul>
+          <div class="tile-foot"><span class="pill">Isports</span></div>
+        </div>
+      </article>
+      <article class="pcard" id="ml-tournament" data-cat="esports">
+        <div class="pcard-media">
+          <div class="gal-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <b>Litrato ng proyekto</b>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="tile-top">
+            <span class="ico ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 14h.01"/></svg></span>
+            <span class="status st-live"><span class="st-dot" aria-hidden="true"></span>Patuloy</span>
+          </div>
+          <h2>Mobile Legends Tournament</h2>
+          <p class="pcard-desc">ML tournament para sa kabataan ng Pamplona Uno &mdash; libreng sali at bukas sa lahat ng KK member.</p>
+          <ul class="pcard-list">
+            <li>Para kanino: KK member, 5 kada team.</li>
+            <li>Paano sumali: mag-register bilang team kapag binuksan ang registration.</li>
+            <li>[Ilagay ang format, premyo, at petsa ng tournament.]</li>
+          </ul>
+          <div class="tile-foot"><span class="pill">Esports</span></div>
+        </div>
+      </article>
+      <article class="pcard" id="food-cart" data-cat="kabuhayan">
+        <div class="pcard-media">
+          <div class="gal-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <b>Litrato ng proyekto</b>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="tile-top">
+            <span class="ico ico-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M10 21v-6h4v6"/></svg></span>
+            <span class="status st-live"><span class="st-dot" aria-hidden="true"></span>Patuloy</span>
+          </div>
+          <h2>Food Cart Project</h2>
+          <p class="pcard-desc">Food cart bilang panimulang kabuhayan para sa kabataan at kanilang pamilya.</p>
+          <ul class="pcard-list">
+            <li>Para kanino: kabataang gustong magsimula ng maliit na negosyo.</li>
+            <li>[Ilagay ang requirements, ang proseso ng aplikasyon, at ang suportang kasama.]</li>
+          </ul>
+          <div class="tile-foot"><span class="pill">Kabuhayan</span></div>
+        </div>
+      </article>
+      <article class="pcard" id="trash-can" data-cat="kalikasan">
+        <div class="pcard-media">
+          <div class="gal-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <b>Litrato ng proyekto</b>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="tile-top">
+            <span class="ico ico-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 20A7 7 0 0 1 4 13c0-6 7-10 7-10s7 4 7 10a7 7 0 0 1-7 7z"/><path d="M11 20v2"/></svg></span>
+            <span class="status st-live"><span class="st-dot" aria-hidden="true"></span>Patuloy</span>
+          </div>
+          <h2>Trash Can Donation sa Paaralan</h2>
+          <p class="pcard-desc">Donasyon ng trash can sa mga paaralan para suportahan ang tamang waste segregation.</p>
+          <ul class="pcard-list">
+            <li>Para kanino: mga paaralan sa loob ng barangay.</li>
+            <li>[Ilagay kung aling mga paaralan ang nabigyan at ilan ang naipamigay.]</li>
+          </ul>
+          <div class="tile-foot"><span class="pill">Kalikasan</span></div>
+        </div>
+      </article>
+      <article class="pcard" id="gift-giving" data-cat="komunidad">
+        <div class="pcard-media">
+          <div class="gal-ph">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 4 4 3-3 4 4"/></svg>
+            <b>Litrato ng proyekto</b>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <div class="tile-top">
+            <span class="ico ico-amber" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M2 12h20M12 8s-1.5-5-4-5a2.5 2.5 0 0 0 0 5M12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5"/></svg></span>
+            <span class="status st-live"><span class="st-dot" aria-hidden="true"></span>Patuloy</span>
+          </div>
+          <h2>Gift Giving sa Kabataan</h2>
+          <p class="pcard-desc">Pamimigay ng regalo sa mga kabataan ng barangay bilang bahagi ng taunang pagdiriwang.</p>
+          <ul class="pcard-list">
+            <li>Para kanino: mga batang residente ng Pamplona Uno.</li>
+            <li>[Ilagay ang petsa, lugar, at kung paano makakasali.]</li>
+          </ul>
+          <div class="tile-foot"><span class="pill">Komunidad</span></div>
+        </div>
+      </article>
+    </div>
+
+    <p class="empty-state" id="pEmpty" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      Walang proyektong tumugma sa hinahanap mo.
+    </p>
+
+    <div class="gal-more" style="margin-top:var(--sp-6)">
+      <a class="btn btn-primary" href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">Sumali sa KK</a>
+      <a class="btn btn-outline" href="index.html">Bumalik sa home</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="fbrand">
+          <img class="seal-img" src="sk-logo.png" alt="" width="52" height="52">
+          <div>
+            <b style="color:#fff;display:block;font-size:15px">Sangguniang Kabataan</b>
+            <span style="font-size:13px">Barangay Pamplona Uno, Las Piñas City</span>
+          </div>
+        </div>
+        <p>Ang opisyal na youth council ng Barangay Pamplona Uno, naglilingkod sa bawat kasapi ng Katipunan ng Kabataan na edad 15 hanggang 30, alinsunod sa Republic Act No. 10742.</p>
+      </div>
+      <div>
+        <h2 class="f-h">Mga pahina</h2>
+        <ul>
+          <li><a href="index.html#about">Tungkol sa SK</a></li>
+          <li><a href="index.html#officials">Officials</a></li>
+          <li><a href="proyekto.html">Programs</a></li>
+          <li><a href="balita.html">Updates</a></li>
+          <li><a href="index.html#serbisyo">Serbisyo</a></li>
+          <li><a href="#qualified">Qualified?</a></li>
+          <li><a href="index.html#transparency">Transparency board</a></li>
+          <li><a href="index.html#faq">Madalas itanong</a></li>
+          <li><a href="index.html#register">Rehistro sa KK</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="f-h">Kontakin kami</h2>
+        <ul>
+          <li><a href="https://www.facebook.com/SKKTPP2018" target="_blank" rel="noopener">Facebook page</a></li>
+          <li><a href="mailto:sangguniangkabataanp1@gmail.com">Mag-email sa konseho</a></li>
+          <li><a href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">Registration form</a></li>
+          <li><a href="index.html#contact">Detalye ng opisina</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="yr">2026</span> Sangguniang Kabataan of Barangay Pamplona Uno.</span>
+      <span>Ang mga nasa bracket ay placeholder pa. Huling na-update: <time id="updated" datetime="2026-12-11">11 Disyembre 2026</time>.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Bumalik sa itaas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="site.js"></script>
+</body>
+</html>
