@@ -878,4 +878,126 @@
     });
   })();
 
+  /* ---------- résumé request form ---------- */
+  var rqForm = document.getElementById('resumeForm');
+  if (rqForm) {
+    /* Apps Script web app that appends a row to the council's private Sheet.
+       Replace with the deployed /exec URL. */
+    var RQ_ENDPOINT = 'RESUME_ENDPOINT_PENDING';
+
+    var rqErr = document.getElementById('rqErr');
+    var rqErrList = document.getElementById('rqErrList');
+    var rqDone = document.getElementById('rqDone');
+    var rqFail = document.getElementById('rqFail');
+    var rqSubmit = document.getElementById('rqSubmit');
+
+    function rqSetErr(id, msg){
+      var f = document.getElementById(id), slot = document.getElementById('e-' + id);
+      if (slot) slot.textContent = msg || '';
+      if (f) { msg ? f.setAttribute('aria-invalid','true') : f.removeAttribute('aria-invalid'); }
+      return msg ? { id:id, msg:msg } : null;
+    }
+
+    function rqValidate(){
+      var out = [];
+      function push(e){ if (e) out.push(e); }
+      push(rqSetErr('rqName', rqForm.pangalan.value.trim().length < 2 ? 'Ilagay ang pangalan na gusto mong nasa résumé.' : ''));
+      push(rqSetErr('rqEduc', rqForm.edukasyon.value.trim().length < 4 ? 'Ikuwento kahit maikli ang iyong pag-aaral.' : ''));
+      var em = rqForm.email.value.trim();
+      push(rqSetErr('rqEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? 'Ilagay ang wastong email address para mapadala ang draft.' : ''));
+      push(rqSetErr('rqConsent', rqForm.pumayag.checked ? '' : 'Pakitiyak muna ito bago ipadala.'));
+      return out;
+    }
+
+    ['rqName','rqEduc','rqEmail','rqConsent'].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('change', function(){
+        if (el.getAttribute('aria-invalid') === 'true' || rqErr.getAttribute('data-open') === 'true') rqValidate();
+      });
+    });
+
+    function rqSummary(){
+      return [
+        'REQUEST NG RÉSUMÉ — SK Pamplona Uno',
+        '',
+        'Pangalan sa résumé: ' + rqForm.pangalan.value.trim(),
+        'Target na trabaho: ' + (rqForm.trabaho.value.trim() || 'hindi pa sigurado'),
+        'Edukasyon: ' + rqForm.edukasyon.value.trim(),
+        'Mga nagawa at skills: ' + (rqForm.nagawa.value.trim() || 'wala pang nailagay'),
+        'Email para sa draft: ' + rqForm.email.value.trim()
+      ].join('\n');
+    }
+
+    rqForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (rqForm.website.value) return;           /* honeypot: silently drop bots */
+      var errs = rqValidate();
+      if (errs.length) {
+        rqErrList.innerHTML = '';
+        errs.forEach(function(er){
+          var li = document.createElement('li'), a = document.createElement('a');
+          a.href = '#' + er.id; a.textContent = er.msg;
+          a.addEventListener('click', function(ev){
+            ev.preventDefault();
+            var t = document.getElementById(er.id);
+            t.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
+            t.focus({ preventScroll:true });
+          });
+          li.appendChild(a); rqErrList.appendChild(li);
+        });
+        rqErr.setAttribute('data-open','true');
+        rqErr.focus();
+        return;
+      }
+      rqErr.setAttribute('data-open','false');
+      rqSubmit.disabled = true;
+      rqSubmit.textContent = 'Ipinapadala…';
+
+      var fd = new FormData();
+      fd.append('pangalan', rqForm.pangalan.value.trim());
+      fd.append('trabaho', rqForm.trabaho.value.trim());
+      fd.append('edukasyon', rqForm.edukasyon.value.trim());
+      fd.append('nagawa', rqForm.nagawa.value.trim());
+      fd.append('email', rqForm.email.value.trim());
+      fd.append('pumayag', 'Oo');
+
+      function failed(isError){
+        rqForm.hidden = true;
+        rqFail.hidden = false;
+        rqFail.classList.toggle('is-error', !!isError);
+        if (isError) {
+          document.getElementById('rqFailTitle').textContent = 'Hindi naipadala ang request';
+          document.getElementById('rqFailMsg').textContent = 'May problema sa koneksyon, pero nandito pa ang mga sagot mo. I-send ito sa amin gamit ang button sa ibaba, o subukan ulit mamaya.';
+        }
+        document.getElementById('rqFailText').value = rqSummary();
+        document.getElementById('rqMail').href = 'mailto:sangguniangkabataanp1@gmail.com'
+          + '?subject=' + encodeURIComponent('Request ng résumé - ' + rqForm.pangalan.value.trim())
+          + '&body=' + encodeURIComponent(rqSummary());
+        rqFail.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
+      }
+
+      if (RQ_ENDPOINT.indexOf('http') !== 0) { failed(false); return; }
+
+      fetch(RQ_ENDPOINT, { method:'POST', body: fd })
+        .then(function(r){ if (!r.ok) throw new Error('bad status'); return r.text(); })
+        .then(function(){
+          rqForm.hidden = true;
+          rqDone.hidden = false;
+          rqDone.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
+        })
+        .catch(function(){ failed(true); });
+    });
+
+    var rqCopy = document.getElementById('rqCopy');
+    if (rqCopy) rqCopy.addEventListener('click', function(){
+      var ta = document.getElementById('rqFailText'), note = document.getElementById('rqCopyNote');
+      function fb(){ ta.focus(); ta.select(); note.textContent = 'Pindutin ang Ctrl+C o Cmd+C para kopyahin.'; }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(ta.value).then(function(){
+          note.textContent = 'Nakopya na. I-paste sa email o sa Facebook message.';
+        }).catch(fb);
+      } else { fb(); }
+    });
+  }
+
 })();

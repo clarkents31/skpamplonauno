@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magpagawa ng r&eacute;sum&eacute; &mdash; SK Pamplona Uno</title>
+<meta name="claude:search" content="Resume request service page for the Sangguniang Kabataan of Barangay Pamplona Uno. A young resident fills in five short fields about their name, target job, education, achievements and email, and the SK team writes the resume draft for them to review. Warm conversational Filipino, mobile-first form in the site's blue and gold styling, with a privacy note and consent checkbox.">
+<meta name="description" content="Ikuwento mo ang iyong pag-aaral at mga nagawa. Gagawa ang SK Pamplona Uno ng draft ng résumé na puwede mong i-review. Libre at para sa mga KK member.">
+<meta name="theme-color" content="#1b3a8f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SK Pamplona Uno">
+<meta property="og:title" content="Magpagawa ng résumé — SK Pamplona Uno">
+<meta property="og:description" content="Okay lang kahit first time mong mag-apply. Gagawa ang SK team ng draft ng résumé para sa'yo.">
+<meta property="og:image" content="sk-logo.png">
+<link rel="icon" href="sk-logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.18/index.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img class="seal-img" src="sk-logo.png" alt="Sangguniang Kabataan of Pamplona Uno official logo" width="52" height="52">
+      <span class="brand-name">SK Pamplona Uno</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navMain" aria-label="Open navigation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="main" id="navMain" aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#officials">Opisyales</a>
+      <a href="proyekto.html">Programa</a>
+      <a href="#oportunidad">Oportunidad</a>
+      <a href="#qualified">Qualified?</a>
+      <a href="balita.html">Balita</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-cta" href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">Sumali sa KK</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Palitan ang tema" title="Palitan ang tema">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="btn btn-primary" href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      Sumali sa KK
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="pagehead">
+  <div class="aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="crumb" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      Bumalik sa home
+    </a>
+    <h1>Gagawa kami ng r&eacute;sum&eacute; para sa&rsquo;yo</h1>
+    <p>First time mong mag-apply? Ikuwento mo lang ang iyong pag-aaral, mga nagawa at skills. Kami na ang gagawa ng draft at ipapadala namin ito sa&rsquo;yo para ma-review. Okay lang kahit wala ka pang work experience.</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40c160 28 320 36 480 24s320-44 480-40 240 28 480 36v12H0z" fill="var(--bg)"/>
+  </svg>
+</section>
+
+<section class="sec">
+  <span class="glow glow-a" aria-hidden="true"></span>
+  <div class="wrap rq-wrap">
+
+    <ol class="rq-steps">
+      <li><b>1</b><span>Sagutan ang limang tanong</span></li>
+      <li><b>2</b><span>Gagawa ang SK team ng draft</span></li>
+      <li><b>3</b><span>I-review mo, tapos final PDF</span></li>
+    </ol>
+
+    <form id="resumeForm" novalidate>
+      <div class="summary" id="rqErr" role="alert" tabindex="-1">
+        <h3>Pakitingnan ang mga ito</h3>
+        <ul id="rqErrList"></ul>
+      </div>
+
+      <div class="fields">
+        <div class="field full">
+          <label for="rqName">Anong pangalan ang gusto mong ilagay sa r&eacute;sum&eacute;? <span class="req" aria-hidden="true">*</span></label>
+          <input id="rqName" name="pangalan" type="text" autocomplete="name" required aria-describedby="e-rqName">
+          <p class="err" id="e-rqName"></p>
+        </div>
+
+        <div class="field full">
+          <label for="rqJob">Anong trabaho o internship ang gusto mong applyan?</label>
+          <input id="rqJob" name="trabaho" type="text" aria-describedby="h-rqJob">
+          <p class="hint" id="h-rqJob">Halimbawa: service crew, sales assistant o office intern. Okay lang kung hindi ka pa sigurado.</p>
+        </div>
+
+        <div class="field full">
+          <label for="rqEduc">Ano ang gusto mong ilagay sa edukasyon? <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="rqEduc" name="edukasyon" required aria-describedby="h-rqEduc e-rqEduc"></textarea>
+          <p class="hint" id="h-rqEduc">Ilagay ang school, course o strand kung meron, at ang year o level mo ngayon. Okay lang kung nag-aaral ka pa o kung natigil ka muna.</p>
+          <p class="err" id="e-rqEduc"></p>
+        </div>
+
+        <div class="field full">
+          <label for="rqSkills">Ano ang mga nagawa mo o kaya mong gawin?</label>
+          <textarea id="rqSkills" name="nagawa" aria-describedby="h-rqSkills"></textarea>
+          <p class="hint" id="h-rqSkills">Halimbawa: naglista ng benta sa tindahan namin, gumawa ng poster sa Canva, nag-volunteer sa barangay, o nag-organise ng school project. Bilang din ang mga hindi pormal na karanasan.</p>
+        </div>
+
+        <div class="field full">
+          <label for="rqEmail">Saang email address namin puwedeng ipadala ang draft? <span class="req" aria-hidden="true">*</span></label>
+          <input id="rqEmail" name="email" type="email" autocomplete="email" required aria-describedby="h-rqEmail e-rqEmail">
+          <p class="hint" id="h-rqEmail">Dito lang namin ipapadala ang draft. Sa review pa namin tatanungin kung anong contact details ang gusto mong nakalagay sa r&eacute;sum&eacute; mismo.</p>
+          <p class="err" id="e-rqEmail"></p>
+        </div>
+
+        <div class="rq-privacy">
+          <p><b>Tungkol sa impormasyon mo.</b> Ang mga sagot mo ay gagamitin lamang ng SK Pamplona Uno para gawin at ipadala ang draft ng r&eacute;sum&eacute; mo. Ang SK team lang ang makakakita nito. Hindi namin hinihingi ang ID, birthday, kumpletong address, o litrato.</p>
+        </div>
+
+        <div class="consent">
+          <input id="rqConsent" name="pumayag" type="checkbox" required aria-describedby="e-rqConsent">
+          <label for="rqConsent">Nauunawaan kong gagamitin ng SK Pamplona Uno ang mga sagot ko para gawin at ipadala sa akin ang draft ng r&eacute;sum&eacute; ko. <span class="req" aria-hidden="true">*</span></label>
+        </div>
+        <p class="err" id="e-rqConsent" style="grid-column:1/-1"></p>
+
+        <div class="rq-hp" aria-hidden="true">
+          <label for="rqWebsite">Huwag punan ito</label>
+          <input id="rqWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+      </div>
+
+      <button class="btn btn-primary" type="submit" id="rqSubmit" style="width:100%;margin-top:var(--sp-4)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
+        Ipadala ang request
+      </button>
+      <p class="hint" style="margin-top:12px;text-align:center">Libre ito at para sa mga kabataan ng Barangay Pamplona Uno.</p>
+    </form>
+
+    <div class="rq-done" id="rqDone" hidden role="status">
+      <span class="qres-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></span>
+      <h2>Salamat! Natanggap namin ang request mo.</h2>
+      <p>Ipapadala ng SK team ang draft sa email na ibinigay mo. Mababasa mo muna ito at puwede kang humiling ng pagbabago bago namin ihanda ang final PDF.</p>
+      <div class="rq-done-btns">
+        <a class="btn btn-outline" href="index.html">Bumalik sa home</a>
+        <a class="btn btn-outline" href="https://www.facebook.com/SKKTPP2018" target="_blank" rel="noopener">Sundan kami sa Facebook</a>
+      </div>
+    </div>
+
+    <div class="rq-fail" id="rqFail" hidden role="status">
+      <span class="rq-hand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></span>
+      <h3 id="rqFailTitle">Handa na ang request mo</h3>
+      <p id="rqFailMsg">Isang hakbang na lang: i-send ang mga sagot mo sa SK team gamit ang alinman sa dalawang button sa ibaba.</p>
+      <textarea id="rqFailText" readonly rows="9" aria-label="Ang mga sagot mo, handang kopyahin"></textarea>
+      <div class="rq-done-btns">
+        <button type="button" class="btn btn-outline" id="rqCopy">Kopyahin ang sagot</button>
+        <a class="btn btn-solid" id="rqMail" href="mailto:sangguniangkabataanp1@gmail.com">I-email sa SK</a>
+      </div>
+      <p class="hint" id="rqCopyNote" role="status"></p>
+    </div>
+
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="fbrand">
+          <img class="seal-img" src="sk-logo.png" alt="" width="52" height="52">
+          <div>
+            <b style="color:#fff;display:block;font-size:15px">Sangguniang Kabataan</b>
+            <span style="font-size:13px">Barangay Pamplona Uno, Las Piñas City</span>
+          </div>
+        </div>
+        <p>Ang opisyal na youth council ng Barangay Pamplona Uno, naglilingkod sa bawat kasapi ng Katipunan ng Kabataan na edad 15 hanggang 30, alinsunod sa Republic Act No. 10742.</p>
+      </div>
+      <div>
+        <h2 class="f-h">Mga pahina</h2>
+        <ul>
+          <li><a href="index.html#about">Tungkol sa SK</a></li>
+          <li><a href="index.html#officials">Officials</a></li>
+          <li><a href="proyekto.html">Programs</a></li>
+          <li><a href="balita.html">Updates</a></li>
+          <li><a href="index.html#serbisyo">Serbisyo</a></li>
+          <li><a href="resume.html">Magpagawa ng r&eacute;sum&eacute;</a></li>
+          <li><a href="#oportunidad">Oportunidad</a></li>
+          <li><a href="#qualified">Qualified?</a></li>
+          <li><a href="index.html#transparency">Transparency board</a></li>
+          <li><a href="index.html#faq">Madalas itanong</a></li>
+          <li><a href="index.html#register">Rehistro sa KK</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="f-h">Kontakin kami</h2>
+        <ul>
+          <li><a href="https://www.facebook.com/SKKTPP2018" target="_blank" rel="noopener">Facebook page</a></li>
+          <li><a href="mailto:sangguniangkabataanp1@gmail.com">Mag-email sa konseho</a></li>
+          <li><a href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">Registration form</a></li>
+          <li><a href="index.html#contact">Detalye ng opisina</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="yr">2026</span> Sangguniang Kabataan of Barangay Pamplona Uno.</span>
+      <span>Huling na-update: <time id="updated" datetime="2026-12-11">11 Disyembre 2026</time>.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Bumalik sa itaas">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="site.js"></script>
+</body>
+</html>
