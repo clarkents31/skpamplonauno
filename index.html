@@ -40,6 +40,31 @@
       <a href="#about">About</a>
       <a href="#officials">Opisyales</a>
       <a href="proyekto.html">Programa</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-btn" id="ddServ" aria-expanded="false" aria-controls="ddServMenu">
+          Serbisyo
+          <svg class="nav-dd-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="nav-dd-label" aria-hidden="true">Serbisyo</p>
+        <div class="nav-dd-menu" id="ddServMenu" role="group" aria-labelledby="ddServ" hidden>
+          <a href="resume.html">
+            <span class="dd-t">Magpagawa ng R&eacute;sum&eacute;</span>
+            <span class="dd-s">Punan ang form, ma-download agad ang PDF</span>
+          </a>
+          <a href="#s-print">
+            <span class="dd-t">Magpa-print nang Libre</span>
+            <span class="dd-s">Walang bayad na printing ng school requirements</span>
+          </a>
+          <a href="#s-kolehiyo">
+            <span class="dd-t">Tulong sa Kolehiyo</span>
+            <span class="dd-s">Cash assistance para sa mga nasa kolehiyo</span>
+          </a>
+          <a href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">
+            <span class="dd-t">Magparehistro sa KK <svg class="dd-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="dd-s">Katipunan ng Kabataan registration form</span>
+          </a>
+        </div>
+      </div>
       <a href="#oportunidad">Oportunidad</a>
       <a href="#qualified">Qualified?</a>
       <a href="balita.html">Balita</a>
@@ -381,7 +406,7 @@
       <p>Ito ang mga pwede mong hingin o samahan bilang KK member ng Pamplona Uno. Dalhin ang iyong barangay ID o proof of residency.</p>
     </div>
     <div class="grid g-3">
-      <article class="card svc">
+      <article class="card svc" id="s-kolehiyo">
         <span class="svc-n" aria-hidden="true">01</span>
         <h3>Cash assistance sa kolehiyo</h3>
         <p>Tulong pinansyal para sa mga nasa kolehiyo. Dalhin ang certificate of enrollment at proof of residency sa SK office.</p>
@@ -391,7 +416,7 @@
         <h3>School supplies at libro</h3>
         <p>Supplies at libro para sa mga mag-aaral ng barangay. Abangan ang anunsyo ng schedule sa aming Facebook page.</p>
       </article>
-      <article class="card svc">
+      <article class="card svc" id="s-print">
         <span class="svc-n" aria-hidden="true">03</span>
         <h3>Libreng unlimited print</h3>
         <p>Walang bayad na printing ng school requirements. Dalhin ang file sa SK office o i-send muna bago pumunta.</p>

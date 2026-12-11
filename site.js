@@ -14,11 +14,64 @@
     btn.setAttribute('aria-label', !open ? 'Close navigation menu' : 'Open navigation menu');
   });
   if (nav) nav.addEventListener('click', function(e){
-    if (e.target.tagName === 'A') {
+    if (e.target.closest && e.target.closest('a')) {
       nav.setAttribute('data-open','false');
       btn.setAttribute('aria-expanded','false');
     }
   });
+
+  /* Serbisyo dropdown: a disclosure on desktop, a plain list inside the mobile panel */
+  (function(){
+    var dd = document.getElementById('ddServ'), menu = document.getElementById('ddServMenu');
+    if (!dd || !menu) return;
+    var wide = window.matchMedia('(min-width:1251px)');
+
+    function close(focus){
+      if (!wide.matches) return;
+      menu.hidden = true;
+      dd.setAttribute('aria-expanded','false');
+      if (focus) dd.focus();
+    }
+    function open(){
+      menu.hidden = false;
+      dd.setAttribute('aria-expanded','true');
+    }
+    function sync(){
+      if (wide.matches) { close(false); }
+      else { menu.hidden = false; dd.setAttribute('aria-expanded','false'); }
+    }
+    sync();
+    (wide.addEventListener ? wide.addEventListener('change', sync) : wide.addListener(sync));
+
+    dd.addEventListener('click', function(){
+      menu.hidden ? open() : close(false);
+    });
+    dd.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowDown') {
+        e.preventDefault(); open();
+        var a = menu.querySelector('a'); if (a) a.focus();
+      }
+    });
+    menu.addEventListener('keydown', function(e){
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+      var i = links.indexOf(document.activeElement);
+      if (i < 0) return;
+      e.preventDefault();
+      var next = links[i + (e.key === 'ArrowDown' ? 1 : -1)];
+      if (next) next.focus(); else if (e.key === 'ArrowUp') dd.focus();
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape' && !menu.hidden && wide.matches) close(true);
+    });
+    document.addEventListener('click', function(e){
+      if (!menu.hidden && wide.matches && !menu.contains(e.target) && e.target !== dd && !dd.contains(e.target)) close(false);
+    });
+    document.addEventListener('focusin', function(e){
+      if (!menu.hidden && wide.matches && !menu.contains(e.target) && !dd.contains(e.target)) close(false);
+    });
+    menu.addEventListener('click', function(e){ if (e.target.closest('a')) close(false); });
+  })();
 
 
   /* scroll progress, sticky header state, back to top */
@@ -1034,67 +1087,228 @@
     }
 
     /* ---- build the résumé PDF in the browser ---- */
+    /* ---------------------------------------------------------------
+       Résumé PDF. Navy header band, gold accent rules, right-aligned
+       dates, two-column skills and references. Single text column so
+       applicant-tracking systems can still read it. Rendered at a few
+       spacing scales so an entry-level résumé lands on one page.
+    ---------------------------------------------------------------- */
+    var P_INK   = [31,41,55],
+        P_NAVY  = [17,42,78],
+        P_MUTED = [99,114,138],
+        P_GOLD  = [191,152,69],
+        P_HAIR  = [211,219,231],
+        P_LIGHT = [173,193,223],
+        P_WHITE = [255,255,255];
+
     function buildPdf(d){
+      if (!(window.jspdf && window.jspdf.jsPDF)) return null;
+      var scales = [1, 0.96, 0.92, 0.88, 0.84], full = null;
+      for (var i = 0; i < scales.length; i++) {
+        var doc = renderResume(d, scales[i]);
+        if (!doc) return null;
+        if (i === 0) full = doc;
+        if (doc.getNumberOfPages() === 1) return doc;
+      }
+      return full;                       /* genuinely long: keep it full size */
+    }
+
+    function renderResume(d, s){
       var JS = window.jspdf && window.jspdf.jsPDF;
       if (!JS) return null;
-      var doc = new JS({ unit:'pt', format:'a4' });
-      var W = 595.28, M = 48, x = M, y = 64, maxW = W - M * 2;
+      var doc = new JS({ unit:'pt', format:'a4', compress:true });
+      var W = 595.28, H = 841.89, M = 46, maxW = W - M * 2, BOT = H - 62;
+      var f = 1 - (1 - s) * 0.6;         /* type shrinks more gently than space */
+      var rows = d.rows || {}, y = 0;
+
+      function sp(v){ return v * s; }
+      function ink(c){ doc.setTextColor(c[0],c[1],c[2]); }
+      function fill(c){ doc.setFillColor(c[0],c[1],c[2]); }
+      function stroke(c){ doc.setDrawColor(c[0],c[1],c[2]); }
+      function font(style, size){ doc.setFont('helvetica', style); doc.setFontSize(size * f); }
+      function wrap(t, w){ return doc.splitTextToSize(String(t || ''), w); }
+
+      /* ---------- header: measured first so the band always fits ---------- */
+      var photoGap = photoData ? 106 : 0, headW = maxW - photoGap;
+      var nameTxt = (d.pangalan || '').toUpperCase();
+      font('bold', 23);
+      var nameLines = wrap(nameTxt, headW), nameSize = 23;
+      if (nameLines.length > 1) { nameSize = 18.5; font('bold', nameSize); nameLines = wrap(nameTxt, headW).slice(0,2); }
+      var nameLH = nameSize * f * 1.1;
+      font('normal', 9.2);
+      var contactLines = wrap([d.mobile, d.email, d.lugar].filter(Boolean).join('   ·   '), headW);
+      var bandH = Math.max(sp(108),
+        sp(28) + nameLines.length * nameLH + sp(14) + (d.trabaho ? sp(16) : 0)
+        + contactLines.length * sp(11.6) + sp(14));
+
+      fill(P_NAVY); doc.rect(0, 0, W, bandH, 'F');
+      fill(P_GOLD); doc.rect(0, bandH, W, 3.4, 'F');
 
       if (photoData) {
-        try { doc.addImage(photoData, 'JPEG', W - M - 86, 52, 86, 86); } catch (e) {}
-      }
-      var headW = photoData ? maxW - 104 : maxW;
-
-      doc.setFont('helvetica','bold'); doc.setFontSize(21); doc.setTextColor(16,42,107);
-      doc.splitTextToSize(d.pangalan, headW).forEach(function(l){ doc.text(l, x, y); y += 24; });
-
-      doc.setFont('helvetica','normal'); doc.setFontSize(9.8); doc.setTextColor(70,85,110);
-      var contact = [d.mobile, d.email, d.lugar].filter(Boolean).join('  •  ');
-      doc.splitTextToSize(contact, headW).forEach(function(l){ doc.text(l, x, y); y += 13; });
-
-      y = Math.max(y + 8, photoData ? 150 : y + 8);
-      doc.setDrawColor(200,212,232); doc.setLineWidth(1); doc.line(x, y, W - M, y); y += 22;
-
-      function section(title, lines){
-        if (!lines || !lines.length) return;
-        if (y > 740) { doc.addPage(); y = 64; }
-        doc.setFont('helvetica','bold'); doc.setFontSize(10.5); doc.setTextColor(30,64,175);
-        doc.text(title.toUpperCase(), x, y); y += 6;
-        doc.setDrawColor(219,228,240); doc.line(x, y, W - M, y); y += 15;
-        doc.setFont('helvetica','normal'); doc.setFontSize(10.2); doc.setTextColor(28,34,48);
-        lines.forEach(function(line){
-          doc.splitTextToSize(line, maxW - 12).forEach(function(l, i){
-            if (y > 780) { doc.addPage(); y = 64; }
-            doc.text((i === 0 ? '•  ' : '    ') + l, x, y);
-            y += 14;
-          });
-          y += 3;
-        });
-        y += 10;
+        var ps = Math.min(84, bandH - 30), px = W - M - ps, py = (bandH - ps) / 2;
+        fill(P_WHITE); doc.rect(px - 3, py - 3, ps + 6, ps + 6, 'F');
+        try { doc.addImage(photoData, 'JPEG', px, py, ps, ps); } catch (e) {}
       }
 
+      y = sp(28) + nameSize * f * 0.82;
+      font('bold', nameSize); ink(P_WHITE); doc.setCharSpace(0.5);
+      nameLines.forEach(function(l){ doc.text(l, M, y); y += nameLH; });
+      doc.setCharSpace(0);
+      fill(P_GOLD); doc.rect(M, y - sp(8), 48, 2.2, 'F'); y += sp(11);
       if (d.trabaho) {
-        doc.setFont('helvetica','bold'); doc.setFontSize(10.5); doc.setTextColor(30,64,175);
-        doc.text('LAYUNIN', x, y); y += 6;
-        doc.setDrawColor(219,228,240); doc.line(x, y, W - M, y); y += 15;
-        doc.setFont('helvetica','normal'); doc.setFontSize(10.2); doc.setTextColor(28,34,48);
-        var obj = 'Naghahanap ng posisyon bilang ' + d.trabaho +
-          (d.availability ? '. ' + d.availability + '.' : '.');
-        doc.splitTextToSize(obj, maxW).forEach(function(l){ doc.text(l, x, y); y += 14; });
-        y += 13;
+        font('bold', 10.2); ink(P_LIGHT); doc.setCharSpace(1);
+        doc.text(wrap(d.trabaho.toUpperCase(), headW)[0], M, y);
+        doc.setCharSpace(0); y += sp(16);
+      }
+      font('normal', 9.2); ink(P_LIGHT);
+      contactLines.forEach(function(l){ doc.text(l, M, y); y += sp(11.6); });
+
+      y = bandH + sp(32);
+
+      /* ---------- layout helpers ---------- */
+      function pageHead(){
+        font('bold', 8.6); ink(P_NAVY); doc.setCharSpace(0.9);
+        doc.text(nameTxt, M, 46); doc.setCharSpace(0);
+        font('normal', 8.6); ink(P_MUTED);
+        doc.text('Résumé', W - M, 46, { align:'right' });
+        stroke(P_HAIR); doc.setLineWidth(0.8); doc.line(M, 54, W - M, 54);
+      }
+      function need(h){ if (y + h > BOT) { doc.addPage(); y = 78; pageHead(); } }
+      function heading(t){
+        need(sp(50));
+        font('bold', 9.3); ink(P_NAVY); doc.setCharSpace(1.4);
+        doc.text(t.toUpperCase(), M, y); doc.setCharSpace(0);
+        y += sp(7);
+        stroke(P_HAIR); doc.setLineWidth(0.9); doc.line(M, y, W - M, y);
+        fill(P_GOLD); doc.rect(M, y - 1, 34, 2, 'F');
+        y += sp(15);
+      }
+      function body(txt, size){
+        font('normal', size || 9.8); ink(P_INK);
+        wrap(txt, maxW).forEach(function(l){ need(sp(14)); doc.text(l, M, y); y += sp(13.2); });
+        y += sp(8);
+      }
+      function bullets(list, size, tail){
+        list.forEach(function(t){
+          font('normal', size || 9.7); ink(P_INK);
+          wrap(t, maxW - sp(15)).forEach(function(l, i){
+            need(sp(14));
+            if (i === 0) { fill(P_GOLD); doc.circle(M + 3.4, y - sp(3.2), 1.7, 'F'); }
+            doc.text(l, M + sp(15), y); y += sp(13.2);
+          });
+          y += sp(3);
+        });
+        y += sp(tail == null ? 6 : tail);
+      }
+      /* bold title on the left, dates aligned right, grey place line, detail bullet */
+      function entry(title, place, dates, detail){
+        need(sp(42));
+        var dw = 0;
+        if (dates) { font('bold', 9); dw = doc.getTextWidth(dates) + sp(16); }
+        font('bold', 10.3); ink(P_INK);
+        wrap(title, maxW - dw).forEach(function(l, i){
+          need(sp(14));
+          doc.text(l, M, y);
+          if (i === 0 && dates) {
+            font('bold', 9); ink(P_NAVY);
+            doc.text(dates, W - M, y, { align:'right' });
+            font('bold', 10.3); ink(P_INK);
+          }
+          y += sp(13.6);
+        });
+        if (place) {
+          font('italic', 9.3); ink(P_MUTED);
+          wrap(place, maxW).forEach(function(l){ need(sp(13)); doc.text(l, M, y); y += sp(12.4); });
+        }
+        if (detail) { y += sp(2); bullets([detail], 9.6, 3); } else { y += sp(9); }
+      }
+      function twoCol(list){
+        var colW = (maxW - sp(20)) / 2, cx = [M, M + colW + sp(20)], i = 0;
+        while (i < list.length) {
+          var wrapped = [list[i], list[i+1]].map(function(t){ return t ? wrap(t, colW - sp(15)) : []; });
+          var h = Math.max(wrapped[0].length, wrapped[1].length) * sp(13.2);
+          need(h + sp(4));
+          var top = y;
+          wrapped.forEach(function(ls, c){
+            var yy = top;
+            ls.forEach(function(l, k){
+              if (k === 0) { fill(P_GOLD); doc.circle(cx[c] + 3.4, yy - sp(3.2), 1.7, 'F'); }
+              font('normal', 9.7); ink(P_INK);
+              doc.text(l, cx[c] + sp(15), yy); yy += sp(13.2);
+            });
+          });
+          y = top + h + sp(2); i += 2;
+        }
+        y += sp(8);
+      }
+      function refs(list){
+        var colW = (maxW - sp(26)) / 2, cx = [M, M + colW + sp(26)], i = 0;
+        while (i < list.length) {
+          need(sp(50));
+          var top = y, bottom = y;
+          [list[i], list[i+1]].forEach(function(r, c){
+            if (!r) return;
+            var yy = top;
+            font('bold', 9.9); ink(P_INK);
+            wrap(r.pangalan, colW).forEach(function(l){ doc.text(l, cx[c], yy); yy += sp(12.8); });
+            if (r.posisyon) {
+              font('italic', 9.1); ink(P_MUTED);
+              wrap(r.posisyon, colW).forEach(function(l){ doc.text(l, cx[c], yy); yy += sp(11.8); });
+            }
+            if (r.contact) {
+              font('normal', 9.1); ink(P_INK);
+              wrap(r.contact, colW).forEach(function(l){ doc.text(l, cx[c], yy); yy += sp(11.8); });
+            }
+            bottom = Math.max(bottom, yy);
+          });
+          y = bottom + sp(9); i += 2;
+        }
+      }
+      var lines = function(t){ return t ? String(t).split('\n').filter(Boolean) : []; };
+      var join = function(a){ return a.filter(Boolean).join('  ·  '); };
+
+      /* ---------- content ---------- */
+      if (d.trabaho || d.availability) {
+        heading('Layunin');
+        body((d.trabaho ? 'Naghahanap ng posisyon bilang ' + d.trabaho + '.' : 'Naghahanap ng trabaho o internship.')
+          + (d.availability ? ' ' + d.availability + '.' : ''));
       }
 
-      var split = function(t){ return t ? t.split('\n').filter(Boolean) : []; };
-      section('Edukasyon', split(d.edukasyon));
-      section('Karanasan', split(d.karanasan));
-      section('Training at Certificate', split(d.training));
-      section('Skills', d.skills ? d.skills.split(/[,\n]/).map(function(t){ return t.trim(); }).filter(Boolean) : []);
-      if (d.wika) section('Mga Wika', [d.wika]);
-      section('Achievements at Volunteer Work', split(d.achievements));
-      section('Character References', split(d.reperens));
+      if (rows.noWork) {
+        heading('Karanasan sa trabaho');
+        body('Wala pang pormal na karanasan sa trabaho.');
+      } else if ((rows.work || []).length) {
+        heading('Karanasan sa trabaho');
+        rows.work.forEach(function(r){ entry(r.posisyon || r.saan, r.posisyon ? r.saan : '', r.kailan, r.ginawa); });
+      }
 
-      doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(140,152,172);
-      doc.text('Ginawa sa skpamplonauno.com — Sangguniang Kabataan ng Barangay Pamplona Uno', x, 812);
+      if ((rows.educ || []).length) {
+        heading('Edukasyon');
+        rows.educ.forEach(function(r){
+          entry(r.level || r.school, join([r.level ? r.school : '', r.status]), r.taon, '');
+        });
+      }
+
+      if ((rows.train || []).length) {
+        heading('Training at certificate');
+        rows.train.forEach(function(r){ entry(r.pangalan, r.saan, r.taon, ''); });
+      }
+
+      var skills = d.skills ? d.skills.split(/[,\n]/).map(function(t){ return t.trim(); }).filter(Boolean) : [];
+      if (skills.length) { heading('Skills'); twoCol(skills); }
+      if (d.wika) { heading('Mga wika'); body(d.wika); }
+      if (d.achievements) { heading('Achievements at volunteer work'); bullets(lines(d.achievements)); }
+      if ((rows.ref || []).length) { heading('Character references'); refs(rows.ref); }
+
+      /* ---------- footer on every page ---------- */
+      var pages = doc.getNumberOfPages();
+      for (var p = 1; p <= pages; p++) {
+        doc.setPage(p);
+        stroke(P_HAIR); doc.setLineWidth(0.8); doc.line(M, H - 46, W - M, H - 46);
+        font('normal', 7.5); ink(P_MUTED);
+        doc.text('Ginawa sa skpamplonauno.com  ·  Sangguniang Kabataan ng Barangay Pamplona Uno', M, H - 34);
+        if (pages > 1) doc.text('Pahina ' + p + ' ng ' + pages, W - M, H - 34, { align:'right' });
+      }
       return doc;
     }
 
@@ -1195,6 +1409,13 @@
 
       var d = payload(), fd = new FormData();
       Object.keys(d).forEach(function(k){ fd.append(k, d[k]); });
+
+      /* the PDF typesets the structured rows; the Sheet gets the flat text above */
+      d.rows = {
+        educ: readRep('educ'), work: readRep('work'),
+        train: readRep('train'), ref: readRep('ref'),
+        noWork: !!(noWork && noWork.checked)
+      };
 
       function stop(isError){
         rqForm.hidden = true;
