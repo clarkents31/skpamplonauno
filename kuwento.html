@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuwentong Kabataan &mdash; SK Pamplona Uno</title>
+<meta name="description" content="Bawat kabataan sa Pamplona Uno ay may kuwentong dala. Kilalanin ang mga kabarangay natin at basahin ang kanilang mga karanasan, sa sarili nilang mga salita.">
+<meta name="theme-color" content="#1b3a8f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SK Pamplona Uno">
+<meta property="og:title" content="Kuwentong Kabataan">
+<meta property="og:description" content="Bawat kabataan sa Pamplona Uno ay may kuwentong dala. Kilalanin ang mga kabarangay natin at basahin ang kanilang mga karanasan, sa sarili nilang mga salita.">
+<meta property="og:image" content="sk-logo.png">
+<link rel="canonical" href="https://skpamplonauno.com/kuwento.html">
+<link rel="icon" href="sk-logo.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/plus-jakarta-sans@5.0.18/index.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="index.html">
+      <img class="seal-img" src="sk-logo.png" alt="Sangguniang Kabataan of Pamplona Uno official logo" width="52" height="52">
+      <span class="brand-name">SK Pamplona Uno</span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navMain" aria-label="Open navigation menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav class="main" id="navMain" aria-label="Main">
+      <a href="index.html#about">About</a>
+      <a href="index.html#officials">Opisyales</a>
+      <a href="proyekto.html">Programa</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-btn" id="ddServ" aria-expanded="false" aria-controls="ddServMenu">
+          Serbisyo
+          <svg class="nav-dd-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="nav-dd-label" aria-hidden="true">Serbisyo</p>
+        <div class="nav-dd-menu" id="ddServMenu" role="group" aria-labelledby="ddServ" hidden>
+          <a href="resume.html">
+            <span class="dd-t">Magpagawa ng R&eacute;sum&eacute;</span>
+            <span class="dd-s">Punan ang form, ma-download agad ang PDF</span>
+          </a>
+          <a href="index.html#s-print">
+            <span class="dd-t">Magpa-print nang Libre</span>
+            <span class="dd-s">Walang bayad na printing ng school requirements</span>
+          </a>
+          <a href="index.html#s-kolehiyo">
+            <span class="dd-t">Tulong sa Kolehiyo</span>
+            <span class="dd-s">Cash assistance para sa mga nasa kolehiyo</span>
+          </a>
+          <a href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">
+            <span class="dd-t">Magparehistro sa KK <svg class="dd-ext" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="dd-s">Katipunan ng Kabataan registration form</span>
+          </a>
+        </div>
+      </div>
+      <a href="index.html#oportunidad">Oportunidad</a>
+      <a href="index.html#qualified">Qualified?</a>
+      <div class="nav-dd">
+        <button type="button" class="nav-dd-btn" id="ddBalita" aria-expanded="false" aria-controls="ddBalitaMenu">
+          Balita at Kuwento
+          <svg class="nav-dd-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="nav-dd-label" aria-hidden="true">Balita at Kuwento</p>
+        <div class="nav-dd-menu" id="ddBalitaMenu" role="group" aria-labelledby="ddBalita" hidden>
+          <a href="balita.html">
+            <span class="dd-t">Mga Balita</span>
+            <span class="dd-s">Anunsyo at aktibidad ng konseho</span>
+          </a>
+          <a href="kuwento.html" aria-current="page">
+            <span class="dd-t">Kuwentong Kabataan</span>
+            <span class="dd-s">Mga karanasan ng kabataan, sa sarili nilang salita</span>
+          </a>
+        </div>
+      </div>
+      <a href="index.html#contact">Contact</a>
+      <a class="nav-cta" href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">Sumali sa KK</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" aria-label="Palitan ang tema" title="Palitan ang tema">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="btn btn-primary" href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      Sumali sa KK
+    </a>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<section class="pagehead">
+  <div class="aurora" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <a class="crumb" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+      Bumalik sa home
+    </a>
+    <h1>Kuwentong Kabataan</h1>
+    <p>Bawat kabataan sa Pamplona Uno ay may kuwentong dala. Kilalanin ang mga kabarangay natin at basahin ang kanilang mga karanasan, sa sarili nilang mga salita.</p>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40c160 28 320 36 480 24s320-44 480-40 240 28 480 36v12H0z" fill="var(--bg)"/>
+  </svg>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <p class="kk-soon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H18a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6.5A2.5 2.5 0 0 1 4 18.5Z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      Dito mo mababasa ang unang kuwento ng kabataang Pamplona Uno.
+    </p>
+  </div>
+</section>
+
+<section class="sec sec-alt" id="magbahagi">
+  <div class="wrap">
+    <div class="kk-invite">
+      <span class="kicker">Para sa&rsquo;yo</span>
+      <h2>May kuwento ka ba?</h2>
+      <p>May karanasan ka bang gustong ibahagi? Kahit simpleng pangyayari, puwedeng may ibang kabataang makarelate. Magpakilala at ikuwento sa amin nang maikli.</p>
+      <div class="kk-invite-btns">
+        <a class="btn btn-primary" href="mailto:sangguniangkabataanp1@gmail.com?subject=Kuwentong%20Kabataan%20-%20gusto%20kong%20magbahagi&body=Kumusta%20SK%20Pamplona%20Uno%21%20Gusto%20kong%20magbahagi%20ng%20kuwento.%0A%0APangalang%20gusto%20kong%20lumabas%3A%0AEdad%3A%0APaano%20ninyo%20ako%20makokontak%20%28mobile%20o%20Facebook%29%3A%0A%0AAng%20kuwento%20ko%3A%0A%0A%0AGusto%20ko%20bang%20may%20litrato%3F%20%28oo%20o%20hindi%29%3A%0A%0A%28Alam%20kong%20walang%20ilalathala%20hangga%E2%80%99t%20hindi%20ko%20pa%20na-aaprubahan%20ang%20huling%20teksto.%29">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M3 7.5 12 13l9-5.5"/><rect x="3" y="5" width="18" height="14" rx="2.5"/></svg>
+          Ibahagi ang kuwento ko
+        </a>
+        <a class="btn btn-outline" href="https://www.facebook.com/SKKTPP2018" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12Z"/></svg>
+          I-message kami sa Facebook
+        </a>
+      </div>
+      <p class="kk-fineprint">Dumederetso ang mga kuwento sa SK team at kami lang ang nakakabasa nito sa simula. Walang ilalathala hangga&rsquo;t hindi mo pa inaaprubahan ang huling teksto, ang pangalang ipapakita at ang litrato. Kung hindi bumukas ang email app mo, i-send mo na lang sa <a href="mailto:sangguniangkabataanp1@gmail.com">sangguniangkabataanp1@gmail.com</a>.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="fbrand">
+          <img class="seal-img" src="sk-logo.png" alt="" width="52" height="52">
+          <div>
+            <b style="color:#fff;display:block;font-size:15px">Sangguniang Kabataan</b>
+            <span style="font-size:13px">Barangay Pamplona Uno, Las Piñas City</span>
+          </div>
+        </div>
+        <p>Ang opisyal na youth council ng Barangay Pamplona Uno, naglilingkod sa bawat kasapi ng Katipunan ng Kabataan na edad 15 hanggang 30, alinsunod sa Republic Act No. 10742.</p>
+      </div>
+      <div>
+        <h2 class="f-h">Mga pahina</h2>
+        <ul>
+          <li><a href="index.html#about">Tungkol sa SK</a></li>
+          <li><a href="index.html#officials">Officials</a></li>
+          <li><a href="proyekto.html">Programs</a></li>
+          <li><a href="balita.html">Updates</a></li>
+          <li><a href="index.html#serbisyo">Serbisyo</a></li>
+          <li><a href="resume.html">Magpagawa ng r&eacute;sum&eacute;</a></li>
+          <li><a href="kuwento.html">Kuwentong Kabataan</a></li>
+          <li><a href="index.html#oportunidad">Oportunidad</a></li>
+          <li><a href="index.html#qualified">Qualified?</a></li>
+          <li><a href="index.html#transparency">Transparency board</a></li>
+          <li><a href="index.html#faq">Madalas itanong</a></li>
+          <li><a href="index.html#register">Rehistro sa KK</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="f-h">Kontakin kami</h2>
+        <ul>
+          <li><a href="https://www.facebook.com/SKKTPP2018" target="_blank" rel="noopener">Facebook page</a></li>
+          <li><a href="mailto:sangguniangkabataanp1@gmail.com">Mag-email sa konseho</a></li>
+          <li><a href="https://forms.gle/tjdJUrCSBDqjmK2N7" target="_blank" rel="noopener">Registration form</a></li>
+          <li><a href="index.html#contact">Detalye ng opisina</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>&copy; <span id="yr">2026</span> Sangguniang Kabataan of Barangay Pamplona Uno.</span>
+      <span>Huling na-update: <time id="updated" datetime="2026-12-11">11 Disyembre 2026</time>.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="totop" id="toTop" aria-label="Back to top" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+<script src="site.js"></script>
+</body>
+</html>

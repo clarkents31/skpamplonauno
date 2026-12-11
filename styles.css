@@ -638,7 +638,7 @@
   .reveal{opacity:0;transform:translateY(18px)}
   .reveal.in{opacity:1;transform:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1)}
 
-  @media (max-width:1250px){
+  @media (max-width:1340px){
     nav.main{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;
       background:var(--card);border-bottom:1px solid var(--border);padding:var(--sp-2) var(--sp-3) var(--sp-4);display:none;box-shadow:var(--shadow-md)}
     nav.main[data-open="true"]{display:flex}
@@ -1182,7 +1182,7 @@
   .dd-ext{width:13px;height:13px;flex:none;opacity:.6}
   @media (prefers-reduced-motion:reduce){.nav-dd-ic{transition:none}}
 
-  @media (max-width:1250px){
+  @media (max-width:1340px){
     nav.main .nav-dd{position:static}
     nav.main .nav-dd-btn{display:none}
     nav.main .nav-dd-label{
@@ -1210,3 +1210,104 @@
   .rq-note svg{width:20px;height:20px;flex:none;margin-top:1px;color:#a16207}
   [data-theme="dark"] .rq-note{background:rgba(234,179,8,.10);border-color:rgba(234,179,8,.32)}
   [data-theme="dark"] .rq-note svg{color:#f0c552}
+
+  /* ================= Kuwentong Kabataan ================= */
+  .kk-feature-wrap{padding-block:var(--sp-6) var(--sp-5)}
+  .kk-feature-wrap .kicker{margin-bottom:var(--sp-3);display:inline-block}
+  .kk-feature{
+    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3.4vw,44px);
+    align-items:center;background:var(--card);border:1px solid var(--border);
+    border-radius:var(--r-xl);padding:clamp(18px,2.6vw,30px);box-shadow:var(--shadow-md);
+    position:relative;overflow:hidden
+  }
+  .kk-feature::before{
+    content:"";position:absolute;inset:0 auto 0 0;width:5px;
+    background:linear-gradient(180deg,var(--amber-400),var(--blue-600))
+  }
+  .kk-feature-ph{
+    position:relative;margin:0;aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden;
+    background:var(--ph-bg);border:1px solid var(--border)
+  }
+  .kk-feature-ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .kk-feature-ph figcaption,.kk-story-ph figcaption{
+    position:absolute;left:0;right:0;bottom:0;padding:7px 12px;font-size:12px;font-weight:600;
+    color:#fff;background:linear-gradient(transparent,rgba(8,20,45,.78))
+  }
+  .kk-feature-text h2{font-size:clamp(1.45rem,2.9vw,2.1rem);margin:0 0 var(--sp-3);line-height:1.2}
+  .kk-dek{font-size:1.04rem;color:var(--ink-soft);line-height:1.65;margin:0 0 var(--sp-3)}
+  .kk-by{
+    font-size:13.5px;font-weight:700;color:var(--muted);margin:0 0 var(--sp-4);
+    display:flex;flex-wrap:wrap;gap:6px;align-items:center
+  }
+
+  /* flex, not grid: one or two stories should not leave a stranded narrow card */
+  .kk-grid{display:flex;flex-wrap:wrap;gap:var(--sp-4);align-items:stretch}
+  .kk-card{flex:1 1 280px;max-width:390px}
+  .kk-card{
+    display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);
+    border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);
+    transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease
+  }
+  .kk-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--border-strong)}
+  .kk-card-ph{position:relative;margin:0;aspect-ratio:16/10;background:var(--ph-bg);overflow:hidden}
+  .kk-card-ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .kk-card-ph figcaption{display:none}
+  .kk-card-text{padding:var(--sp-3) var(--sp-4) var(--sp-4);display:flex;flex-direction:column;gap:9px;flex:1}
+  .kk-card-text h3{font-size:1.14rem;margin:0;line-height:1.3}
+  .kk-card-text h3 a{color:var(--ink);text-decoration:none}
+  .kk-card-text h3 a:hover{color:var(--blue-800);text-decoration:underline}
+  .kk-card-text p{margin:0;font-size:14.6px;color:var(--ink-soft);line-height:1.6}
+  .kk-card-text .kk-by{margin:auto 0 0}
+
+  .kk-soon{
+    display:flex;gap:14px;align-items:flex-start;max-width:720px;margin:0 auto;
+    background:var(--card);border:1px dashed var(--border-strong);border-radius:var(--r-lg);
+    padding:clamp(20px,3vw,30px);font-size:1.03rem;color:var(--ink-soft);line-height:1.6
+  }
+  .kk-soon svg{width:26px;height:26px;flex:none;color:var(--blue-600)}
+
+  /* --- an individual story --- */
+  .kk-storyhead h1{max-width:22ch}
+  .kk-story-by{color:#cfe0ff;font-weight:700;font-size:14.5px;margin-top:var(--sp-3)}
+  .kk-story{max-width:680px;margin:0 auto}
+  .kk-story-ph{
+    position:relative;margin:0 0 var(--sp-4);border-radius:var(--r-lg);overflow:hidden;
+    background:var(--ph-bg);border:1px solid var(--border);aspect-ratio:3/2
+  }
+  .kk-story-ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .kk-lede{font-size:1.14rem;line-height:1.7;color:var(--ink);font-weight:600;margin:0 0 var(--sp-4)}
+  .kk-story p{font-size:1.04rem;line-height:1.78;color:var(--ink-soft);margin:0 0 var(--sp-4)}
+  .kk-quote{
+    margin:var(--sp-5) 0;padding:var(--sp-4) var(--sp-4) var(--sp-4) calc(var(--sp-4) + 8px);
+    border-left:5px solid var(--amber-500);background:var(--blue-50);border-radius:0 var(--r-md) var(--r-md) 0
+  }
+  .kk-quote p{margin:0;font-size:1.17rem;line-height:1.6;font-weight:700;color:var(--blue-900);font-style:italic}
+  .kk-actions{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin-top:var(--sp-5)}
+  .kk-actions .btn{flex:1 1 200px}
+
+  /* --- the invitation --- */
+  .kk-invite{max-width:720px;margin:0 auto;text-align:center}
+  .kk-invite h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:var(--sp-3) 0}
+  .kk-invite > p{font-size:1.05rem;line-height:1.7;color:var(--ink-soft);margin:0 auto var(--sp-4);max-width:58ch}
+  .kk-invite-btns{display:flex;flex-wrap:wrap;gap:var(--sp-3);justify-content:center}
+  .kk-fineprint{margin-top:var(--sp-4);font-size:13.6px;line-height:1.6;color:var(--muted);max-width:60ch;margin-inline:auto}
+  .kk-fineprint a{color:var(--blue-700);font-weight:700}
+
+  [data-theme="dark"] .kk-quote{background:rgba(59,130,246,.12)}
+  [data-theme="dark"] .kk-quote p{color:#cfe0ff}
+  [data-theme="dark"] .kk-soon{border-color:#35507e}
+
+  @media (max-width:860px){
+    .kk-feature{grid-template-columns:1fr;gap:var(--sp-4)}
+    .kk-feature-ph{aspect-ratio:16/10}
+    .kk-feature::before{inset:0 0 auto 0;width:auto;height:5px;
+      background:linear-gradient(90deg,var(--amber-400),var(--blue-600))}
+  }
+  @media (max-width:560px){
+    .kk-card{max-width:none}
+    .kk-actions .btn{flex:1 1 100%}
+    .kk-invite-btns .btn{flex:1 1 100%}
+  }
+  @media print{
+    .kk-actions,.kk-invite,.nav-dd{display:none}
+  }
