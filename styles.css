@@ -1032,3 +1032,14 @@
   .portrait-initials span{font-size:2.3rem;font-weight:800;color:#fff;letter-spacing:.02em}
 
   .pcard-nomedia,.bpost-nomedia{grid-template-columns:1fr}
+
+  /* ---------- featured service card ---------- */
+  .svc-feature{border-color:var(--border-strong);
+    background:linear-gradient(155deg,var(--amber-50),var(--card) 58%)}
+  [data-theme="dark"] .svc-feature{background:linear-gradient(155deg,#2b2009,var(--card) 58%)}
+  .svc-badge{position:absolute;top:16px;right:18px;z-index:2;font-size:11px;font-weight:800;
+    letter-spacing:.09em;text-transform:uppercase;color:#2b1a00;background:var(--amber-400);
+    border-radius:999px;padding:4px 11px}
+  .svc-feature .svc-n{display:none}
+  .svc-btn{width:100%;margin-top:var(--sp-4)}
+  .svc-note{font-size:12.6px;color:var(--muted);margin-top:9px;text-align:center}
