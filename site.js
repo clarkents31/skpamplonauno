@@ -996,6 +996,108 @@
       saveTimer = setTimeout(saveDraft, 600);
     });
 
+
+    /* optional photo: read on the device, embedded straight into the PDF, never uploaded */
+    var photoData = null;
+    var photoInput = document.getElementById('rqPhoto');
+    var photoBox = document.getElementById('rqPhotoBox');
+    var photoClear = document.getElementById('rqPhotoClear');
+    if (photoInput) {
+      photoInput.addEventListener('change', function(){
+        var f = photoInput.files && photoInput.files[0];
+        if (!f) return;
+        if (!/^image\//.test(f.type)) { photoInput.value = ''; return; }
+        var fr = new FileReader();
+        fr.onload = function(){
+          var img = new Image();
+          img.onload = function(){
+            /* square crop, 400px, so the PDF stays small */
+            var side = Math.min(img.width, img.height), c = document.createElement('canvas');
+            c.width = c.height = 400;
+            c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2,
+              side, side, 0, 0, 400, 400);
+            photoData = c.toDataURL('image/jpeg', 0.82);
+            photoBox.innerHTML = '';
+            var prev = document.createElement('img');
+            prev.src = photoData; prev.alt = '';
+            photoBox.appendChild(prev);
+            photoClear.hidden = false;
+          };
+          img.src = fr.result;
+        };
+        fr.readAsDataURL(f);
+      });
+      photoClear.addEventListener('click', function(){
+        photoData = null; photoInput.value = ''; photoClear.hidden = true;
+        photoBox.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="9" r="3.6"/><path d="M4.5 20.5a7.8 7.8 0 0 1 15 0"/></svg>';
+      });
+    }
+
+    /* ---- build the résumé PDF in the browser ---- */
+    function buildPdf(d){
+      var JS = window.jspdf && window.jspdf.jsPDF;
+      if (!JS) return null;
+      var doc = new JS({ unit:'pt', format:'a4' });
+      var W = 595.28, M = 48, x = M, y = 64, maxW = W - M * 2;
+
+      if (photoData) {
+        try { doc.addImage(photoData, 'JPEG', W - M - 86, 52, 86, 86); } catch (e) {}
+      }
+      var headW = photoData ? maxW - 104 : maxW;
+
+      doc.setFont('helvetica','bold'); doc.setFontSize(21); doc.setTextColor(16,42,107);
+      doc.splitTextToSize(d.pangalan, headW).forEach(function(l){ doc.text(l, x, y); y += 24; });
+
+      doc.setFont('helvetica','normal'); doc.setFontSize(9.8); doc.setTextColor(70,85,110);
+      var contact = [d.mobile, d.email, d.lugar].filter(Boolean).join('  •  ');
+      doc.splitTextToSize(contact, headW).forEach(function(l){ doc.text(l, x, y); y += 13; });
+
+      y = Math.max(y + 8, photoData ? 150 : y + 8);
+      doc.setDrawColor(200,212,232); doc.setLineWidth(1); doc.line(x, y, W - M, y); y += 22;
+
+      function section(title, lines){
+        if (!lines || !lines.length) return;
+        if (y > 740) { doc.addPage(); y = 64; }
+        doc.setFont('helvetica','bold'); doc.setFontSize(10.5); doc.setTextColor(30,64,175);
+        doc.text(title.toUpperCase(), x, y); y += 6;
+        doc.setDrawColor(219,228,240); doc.line(x, y, W - M, y); y += 15;
+        doc.setFont('helvetica','normal'); doc.setFontSize(10.2); doc.setTextColor(28,34,48);
+        lines.forEach(function(line){
+          doc.splitTextToSize(line, maxW - 12).forEach(function(l, i){
+            if (y > 780) { doc.addPage(); y = 64; }
+            doc.text((i === 0 ? '•  ' : '    ') + l, x, y);
+            y += 14;
+          });
+          y += 3;
+        });
+        y += 10;
+      }
+
+      if (d.trabaho) {
+        doc.setFont('helvetica','bold'); doc.setFontSize(10.5); doc.setTextColor(30,64,175);
+        doc.text('LAYUNIN', x, y); y += 6;
+        doc.setDrawColor(219,228,240); doc.line(x, y, W - M, y); y += 15;
+        doc.setFont('helvetica','normal'); doc.setFontSize(10.2); doc.setTextColor(28,34,48);
+        var obj = 'Naghahanap ng posisyon bilang ' + d.trabaho +
+          (d.availability ? '. ' + d.availability + '.' : '.');
+        doc.splitTextToSize(obj, maxW).forEach(function(l){ doc.text(l, x, y); y += 14; });
+        y += 13;
+      }
+
+      var split = function(t){ return t ? t.split('\n').filter(Boolean) : []; };
+      section('Edukasyon', split(d.edukasyon));
+      section('Karanasan', split(d.karanasan));
+      section('Training at Certificate', split(d.training));
+      section('Skills', d.skills ? d.skills.split(/[,\n]/).map(function(t){ return t.trim(); }).filter(Boolean) : []);
+      if (d.wika) section('Mga Wika', [d.wika]);
+      section('Achievements at Volunteer Work', split(d.achievements));
+      section('Character References', split(d.reperens));
+
+      doc.setFont('helvetica','normal'); doc.setFontSize(8); doc.setTextColor(140,152,172);
+      doc.text('Ginawa sa skpamplonauno.com — Sangguniang Kabataan ng Barangay Pamplona Uno', x, 812);
+      return doc;
+    }
+
     function rqSetErr(id, msg){
       var f = document.getElementById(id), slot = document.getElementById('e-' + id);
       if (slot) slot.textContent = msg || '';
@@ -1110,18 +1212,44 @@
         rqFail.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
       }
 
-      if (RQ_ENDPOINT.indexOf('http') !== 0) { stop(false); return; }
+      var rqGen = document.getElementById('rqGen');
+      var rqReady = document.getElementById('rqReady');
 
-      fetch(RQ_ENDPOINT, { method:'POST', body: fd })
-        .then(function(r){ if (!r.ok) throw new Error('bad status'); return r.text(); })
-        .then(function(){
+      function makeResume(){
+        rqForm.hidden = true;
+        if (rqSave) rqSave.hidden = true;
+        rqGen.hidden = false;
+        rqGen.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
+
+        setTimeout(function(){
+          var doc = buildPdf(d);
+          rqGen.hidden = true;
+          if (!doc) {                       /* jsPDF unavailable: fall back to printing */
+            stop(false);
+            document.getElementById('rqFailTitle').textContent = 'Handa na ang mga sagot mo';
+            document.getElementById('rqFailMsg').textContent = 'Hindi ma-load ang PDF maker sa browser mo. Kopyahin ang mga sagot sa ibaba at i-send sa amin — gagawin namin ang PDF para sa iyo.';
+            return;
+          }
           clearDraft();
-          rqForm.hidden = true;
-          if (rqSave) rqSave.hidden = true;
-          rqDone.hidden = false;
-          rqDone.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
-        })
-        .catch(function(){ stop(true); });
+          rqReady.hidden = false;
+          rqReady.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
+          var fname = 'Resume - ' + d.pangalan.replace(/[^A-Za-z0-9 ]/g,'').trim() + '.pdf';
+          document.getElementById('rqDl').addEventListener('click', function(){
+            doc.save(fname);
+            document.getElementById('rqDlNote').textContent = 'Na-download na. Hanapin ito sa Downloads ng device mo.';
+          });
+          document.getElementById('rqPrint').addEventListener('click', function(){
+            try { doc.autoPrint(); window.open(doc.output('bloburl'), '_blank'); }
+            catch (err) { document.getElementById('rqDlNote').textContent = 'Hindi mabuksan ang print. I-download muna ang PDF, tapos i-print ito.'; }
+          });
+        }, reduce ? 0 : 900);
+      }
+
+      /* the council still gets the record; the resident does not wait on it */
+      if (RQ_ENDPOINT.indexOf('http') === 0) {
+        fetch(RQ_ENDPOINT, { method:'POST', body: fd }).catch(function(){});
+      }
+      makeResume();
     });
 
     var rqCopy = document.getElementById('rqCopy');
