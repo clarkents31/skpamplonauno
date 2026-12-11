@@ -72,10 +72,12 @@
   <div class="wrap rq-wrap">
 
     <ol class="rq-steps">
-      <li><b>1</b><span>Sagutan ang limang tanong</span></li>
+      <li><b>1</b><span>Punan ang form na ito</span></li>
       <li><b>2</b><span>Gagawa ang SK team ng draft</span></li>
       <li><b>3</b><span>I-review mo, tapos final PDF</span></li>
     </ol>
+
+    <div class="rq-save" id="rqSave" hidden role="status"></div>
 
     <form id="resumeForm" novalidate>
       <div class="summary" id="rqErr" role="alert" tabindex="-1">
@@ -83,61 +85,191 @@
         <ul id="rqErrList"></ul>
       </div>
 
-      <div class="fields">
-        <div class="field full">
-          <label for="rqName">Anong pangalan ang gusto mong ilagay sa r&eacute;sum&eacute;? <span class="req" aria-hidden="true">*</span></label>
-          <input id="rqName" name="pangalan" type="text" autocomplete="name" required aria-describedby="e-rqName">
-          <p class="err" id="e-rqName"></p>
+      <!-- 1. contact block: a resume cannot be written without these -->
+      <fieldset class="rq-sec">
+        <legend><span class="rq-num">1</span> Sino ka at paano ka macoconta</legend>
+        <p class="rq-lead">Ito ang nasa itaas ng r&eacute;sum&eacute; mo, kaya dito tumatawag ang employer.</p>
+        <div class="fields">
+          <div class="field full">
+            <label for="rqName">Buong pangalan <span class="req" aria-hidden="true">*</span></label>
+            <input id="rqName" name="pangalan" type="text" autocomplete="name" required aria-describedby="h-rqName e-rqName">
+            <p class="hint" id="h-rqName">Ang pangalan na gusto mong makita ng employer, hal. Juan M. Dela Cruz.</p>
+            <p class="err" id="e-rqName"></p>
+          </div>
+          <div class="field">
+            <label for="rqMobile">Mobile number <span class="req" aria-hidden="true">*</span></label>
+            <input id="rqMobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required aria-describedby="e-rqMobile">
+            <p class="err" id="e-rqMobile"></p>
+          </div>
+          <div class="field">
+            <label for="rqEmail">Email address <span class="req" aria-hidden="true">*</span></label>
+            <input id="rqEmail" name="email" type="email" autocomplete="email" required aria-describedby="h-rqEmail e-rqEmail">
+            <p class="hint" id="h-rqEmail">Dito rin namin ipapadala ang draft.</p>
+            <p class="err" id="e-rqEmail"></p>
+          </div>
+          <div class="field full">
+            <label for="rqArea">Lugar <span class="req" aria-hidden="true">*</span></label>
+            <input id="rqArea" name="lugar" type="text" value="Pamplona Uno, Las Pi&ntilde;as City" required aria-describedby="h-rqArea e-rqArea">
+            <p class="hint" id="h-rqArea">Barangay at lungsod lang. Hindi na kailangan ang house number &mdash; sapat na ito sa r&eacute;sum&eacute;.</p>
+            <p class="err" id="e-rqArea"></p>
+          </div>
         </div>
+      </fieldset>
 
-        <div class="field full">
-          <label for="rqJob">Anong trabaho o internship ang gusto mong applyan?</label>
-          <input id="rqJob" name="trabaho" type="text" aria-describedby="h-rqJob">
-          <p class="hint" id="h-rqJob">Halimbawa: service crew, sales assistant o office intern. Okay lang kung hindi ka pa sigurado.</p>
+      <!-- 2. target -->
+      <fieldset class="rq-sec">
+        <legend><span class="rq-num">2</span> Anong trabaho ang hahanapin mo</legend>
+        <div class="fields">
+          <div class="field full">
+            <label for="rqJob">Trabaho o internship na gusto mong applyan</label>
+            <input id="rqJob" name="trabaho" type="text" aria-describedby="h-rqJob">
+            <p class="hint" id="h-rqJob">Halimbawa: service crew, sales assistant o office intern. Okay lang kung hindi ka pa sigurado &mdash; gagawa kami ng pangkalahatang r&eacute;sum&eacute;.</p>
+          </div>
+          <div class="field full">
+            <label for="rqAvail">Kailan ka puwedeng magsimula?</label>
+            <select id="rqAvail" name="availability">
+              <option value="">Piliin</option>
+              <option>Kahit anong oras / immediately available</option>
+              <option>Pagkatapos ng klase o weekends lang</option>
+              <option>Sa susunod na buwan</option>
+              <option>Pagkatapos mag-graduate</option>
+            </select>
+          </div>
         </div>
+      </fieldset>
 
-        <div class="field full">
-          <label for="rqEduc">Ano ang gusto mong ilagay sa edukasyon? <span class="req" aria-hidden="true">*</span></label>
-          <textarea id="rqEduc" name="edukasyon" required aria-describedby="h-rqEduc e-rqEduc"></textarea>
-          <p class="hint" id="h-rqEduc">Ilagay ang school, course o strand kung meron, at ang year o level mo ngayon. Okay lang kung nag-aaral ka pa o kung natigil ka muna.</p>
-          <p class="err" id="e-rqEduc"></p>
-        </div>
+      <!-- 3. education, repeatable -->
+      <fieldset class="rq-sec">
+        <legend><span class="rq-num">3</span> Edukasyon <span class="req" aria-hidden="true">*</span></legend>
+        <p class="rq-lead">Simulan sa pinakahuli mong pinasukan. Okay lang kung nag-aaral ka pa o kung natigil ka muna.</p>
+        <div class="rep" id="repEduc"></div>
+        <button type="button" class="rep-add" data-add="educ">+ Magdagdag pa ng school</button>
+      </fieldset>
 
-        <div class="field full">
-          <label for="rqSkills">Ano ang mga nagawa mo o kaya mong gawin?</label>
-          <textarea id="rqSkills" name="nagawa" aria-describedby="h-rqSkills"></textarea>
-          <p class="hint" id="h-rqSkills">Halimbawa: naglista ng benta sa tindahan namin, gumawa ng poster sa Canva, nag-volunteer sa barangay, o nag-organise ng school project. Bilang din ang mga hindi pormal na karanasan.</p>
+      <!-- 4. work experience, repeatable and skippable -->
+      <fieldset class="rq-sec">
+        <legend><span class="rq-num">4</span> Karanasan sa trabaho</legend>
+        <p class="rq-lead">Kasama dito ang sideline, tindahan ng pamilya, freelance, at OJT. Hindi kailangang pormal na trabaho.</p>
+        <div class="consent rq-none">
+          <input id="rqNoWork" name="walangtrabaho" type="checkbox">
+          <label for="rqNoWork">Wala pa akong anumang karanasan sa trabaho</label>
         </div>
+        <div id="workWrap">
+          <div class="rep" id="repWork"></div>
+          <button type="button" class="rep-add" data-add="work">+ Magdagdag pa ng karanasan</button>
+        </div>
+      </fieldset>
 
-        <div class="field full">
-          <label for="rqEmail">Saang email address namin puwedeng ipadala ang draft? <span class="req" aria-hidden="true">*</span></label>
-          <input id="rqEmail" name="email" type="email" autocomplete="email" required aria-describedby="h-rqEmail e-rqEmail">
-          <p class="hint" id="h-rqEmail">Dito lang namin ipapadala ang draft. Sa review pa namin tatanungin kung anong contact details ang gusto mong nakalagay sa r&eacute;sum&eacute; mismo.</p>
-          <p class="err" id="e-rqEmail"></p>
-        </div>
+      <!-- 5. training -->
+      <fieldset class="rq-sec">
+        <legend><span class="rq-num">5</span> Training, seminar at certificate</legend>
+        <p class="rq-lead">TESDA NC, OJT, webinar, first aid, computer training &mdash; kahit school seminar.</p>
+        <div class="rep" id="repTrain"></div>
+        <button type="button" class="rep-add" data-add="train">+ Magdagdag pa ng training</button>
+      </fieldset>
 
-        <div class="rq-privacy">
-          <p><b>Tungkol sa impormasyon mo.</b> Ang mga sagot mo ay gagamitin lamang ng SK Pamplona Uno para gawin at ipadala ang draft ng r&eacute;sum&eacute; mo. Ang SK team lang ang makakakita nito. Hindi namin hinihingi ang ID, birthday, kumpletong address, o litrato.</p>
+      <!-- 6. skills -->
+      <fieldset class="rq-sec">
+        <legend><span class="rq-num">6</span> Skills at mga nagawa</legend>
+        <div class="fields">
+          <div class="field full">
+            <label for="rqSkills">Ano ang kaya mong gawin? <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="rqSkills" name="skills" required aria-describedby="h-rqSkills e-rqSkills"></textarea>
+            <p class="hint" id="h-rqSkills">Halimbawa: Microsoft Word at Excel, Canva, pag-aayos ng cellphone, pagluluto, cashiering, customer service, pagmamaneho (may lisensya), social media posting.</p>
+            <p class="err" id="e-rqSkills"></p>
+          </div>
+          <div class="field full">
+            <label for="rqLang">Mga wikang kaya mong gamitin</label>
+            <input id="rqLang" name="wika" type="text" value="Filipino, English" aria-describedby="h-rqLang">
+            <p class="hint" id="h-rqLang">Idagdag kung may iba pa, hal. Bisaya, Ilocano, Japanese.</p>
+          </div>
+          <div class="field full">
+            <label for="rqAchieve">Achievements, volunteer work o organisasyon</label>
+            <textarea id="rqAchieve" name="achievements" aria-describedby="h-rqAchieve"></textarea>
+            <p class="hint" id="h-rqAchieve">Halimbawa: With Honors noong Grade 12, SSG officer, nag-volunteer sa clean-up drive ng barangay, team captain sa SK League, nag-organise ng school project.</p>
+          </div>
         </div>
+      </fieldset>
 
-        <div class="consent">
-          <input id="rqConsent" name="pumayag" type="checkbox" required aria-describedby="e-rqConsent">
-          <label for="rqConsent">Nauunawaan kong gagamitin ng SK Pamplona Uno ang mga sagot ko para gawin at ipadala sa akin ang draft ng r&eacute;sum&eacute; ko. <span class="req" aria-hidden="true">*</span></label>
-        </div>
-        <p class="err" id="e-rqConsent" style="grid-column:1/-1"></p>
+      <!-- 7. references: standard in Philippine resumes -->
+      <fieldset class="rq-sec">
+        <legend><span class="rq-num">7</span> Character references</legend>
+        <p class="rq-lead">Dalawa ang karaniwang hinihingi. Puwedeng guro, coach, pastor, barangay official o dating amo &mdash; <b>huwag kamag-anak</b>. Magpaalam muna sa kanila bago ilagay.</p>
+        <div class="rep" id="repRef"></div>
+        <button type="button" class="rep-add" data-add="ref">+ Magdagdag pa ng reference</button>
+      </fieldset>
 
-        <div class="rq-hp" aria-hidden="true">
-          <label for="rqWebsite">Huwag punan ito</label>
-          <input id="rqWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
-        </div>
+      <div class="rq-privacy">
+        <p><b>Tungkol sa impormasyon mo.</b> Ang mga sagot mo ay gagamitin lamang ng SK Pamplona Uno para gawin at ipadala ang draft ng r&eacute;sum&eacute; mo. Ang SK team lang ang makakakita nito. Hindi namin hinihingi ang ID number, birthday, kumpletong address, o litrato &mdash; hindi na ito kailangan ng karamihan sa mga employer ngayon.</p>
+      </div>
+
+      <div class="consent">
+        <input id="rqConsent" name="pumayag" type="checkbox" required aria-describedby="e-rqConsent">
+        <label for="rqConsent">Nauunawaan kong gagamitin ng SK Pamplona Uno ang mga sagot ko para gawin at ipadala sa akin ang draft ng r&eacute;sum&eacute; ko. <span class="req" aria-hidden="true">*</span></label>
+      </div>
+      <p class="err" id="e-rqConsent"></p>
+
+      <div class="rq-hp" aria-hidden="true">
+        <label for="rqWebsite">Huwag punan ito</label>
+        <input id="rqWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
       </div>
 
       <button class="btn btn-primary" type="submit" id="rqSubmit" style="width:100%;margin-top:var(--sp-4)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>
         Ipadala ang request
       </button>
-      <p class="hint" style="margin-top:12px;text-align:center">Libre ito at para sa mga kabataan ng Barangay Pamplona Uno.</p>
+      <p class="hint" style="margin-top:12px;text-align:center">Libre ito at para sa mga kabataan ng Barangay Pamplona Uno. Naka-save ang sinusulat mo sa device na ito habang hindi mo pa naipapadala.</p>
     </form>
+
+    <template id="tplEduc">
+      <div class="rep-item">
+        <div class="fields">
+          <div class="field full"><label>Pangalan ng school</label><input type="text" data-k="school" placeholder="hal. Pamplona Uno National High School"></div>
+          <div class="field"><label>Level, strand o course</label><input type="text" data-k="level" placeholder="hal. Grade 12 TVL &mdash; Cookery"></div>
+          <div class="field"><label>Taon</label><input type="text" data-k="taon" placeholder="hal. 2022&ndash;2024"></div>
+          <div class="field full"><label>Status</label>
+            <select data-k="status">
+              <option value="">Piliin</option><option>Nakapagtapos</option><option>Nag-aaral pa</option><option>Natigil muna</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="rep-del">Alisin</button>
+      </div>
+    </template>
+
+    <template id="tplWork">
+      <div class="rep-item">
+        <div class="fields">
+          <div class="field"><label>Posisyon o ginawa</label><input type="text" data-k="posisyon" placeholder="hal. service crew"></div>
+          <div class="field"><label>Saan</label><input type="text" data-k="saan" placeholder="hal. tindahan ng pamilya"></div>
+          <div class="field"><label>Kailan</label><input type="text" data-k="kailan" placeholder="hal. Hunyo 2024&ndash;ngayon"></div>
+          <div class="field full"><label>Ano ang ginawa mo doon?</label><textarea data-k="ginawa" rows="2" placeholder="hal. nag-asikaso ng customer, naglista ng benta araw-araw"></textarea></div>
+        </div>
+        <button type="button" class="rep-del">Alisin</button>
+      </div>
+    </template>
+
+    <template id="tplTrain">
+      <div class="rep-item">
+        <div class="fields">
+          <div class="field full"><label>Pangalan ng training o certificate</label><input type="text" data-k="pangalan" placeholder="hal. TESDA NC II Food and Beverage Services"></div>
+          <div class="field"><label>Saan galing</label><input type="text" data-k="saan" placeholder="hal. TESDA Las Pi&ntilde;as"></div>
+          <div class="field"><label>Taon</label><input type="text" data-k="taon" placeholder="hal. 2025"></div>
+        </div>
+        <button type="button" class="rep-del">Alisin</button>
+      </div>
+    </template>
+
+    <template id="tplRef">
+      <div class="rep-item">
+        <div class="fields">
+          <div class="field"><label>Pangalan</label><input type="text" data-k="pangalan" placeholder="hal. Gng. Maria Santos"></div>
+          <div class="field"><label>Posisyon at saan</label><input type="text" data-k="posisyon" placeholder="hal. Guro, Pamplona Uno NHS"></div>
+          <div class="field full"><label>Contact number o email</label><input type="text" data-k="contact" placeholder="hal. 0917 123 4567"></div>
+        </div>
+        <button type="button" class="rep-del">Alisin</button>
+      </div>
+    </template>
 
     <div class="rq-done" id="rqDone" hidden role="status">
       <span class="qres-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></span>

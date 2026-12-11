@@ -1097,3 +1097,32 @@
   .consent{padding:10px 0}
   .consent input{width:26px;height:26px}
   .consent label{padding:4px 0;cursor:pointer}
+
+  /* ---------- sectioned résumé form ---------- */
+  .rq-sec{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--card);
+    padding:var(--sp-4) var(--sp-4) var(--sp-5);margin:0 0 var(--sp-4);box-shadow:var(--shadow-sm)}
+  .rq-sec legend{display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:800;
+    color:var(--ink);padding:0 8px;margin-left:-8px}
+  .rq-num{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:var(--blue-700);color:#fff;font-size:13.5px;font-weight:800}
+  .rq-lead{font-size:13.8px;color:var(--muted);margin:var(--sp-2) 0 var(--sp-3);line-height:1.6}
+  .rq-lead b{color:var(--ink)}
+  .rep{display:grid;gap:var(--sp-3)}
+  .rep-item{position:relative;border:1px dashed var(--border-strong);border-radius:var(--r-md);
+    padding:var(--sp-3);background:var(--bg)}
+  .rep-item .fields{gap:var(--sp-3)}
+  .rep-item label{font-size:13.2px}
+  .rep-del{margin-top:var(--sp-3);background:none;border:1px solid var(--border);border-radius:999px;
+    color:var(--muted);font-family:inherit;font-size:12.8px;font-weight:700;padding:7px 14px;
+    min-height:38px;cursor:pointer}
+  .rep-del:hover{border-color:#fca5a5;color:#b91c1c}
+  .rep-add{margin-top:var(--sp-3);background:var(--blue-50);border:1px dashed var(--border-strong);
+    border-radius:999px;color:var(--blue-700);font-family:inherit;font-size:14px;font-weight:800;
+    padding:11px 18px;min-height:46px;cursor:pointer;width:100%}
+  .rep-add:hover{background:var(--blue-100);border-style:solid}
+  .rq-none{margin-bottom:var(--sp-3)}
+  .rq-save{position:sticky;top:84px;z-index:20;justify-self:start;margin-bottom:var(--sp-3);
+    font-size:12.4px;font-weight:700;color:var(--green-600);background:var(--green-50);
+    border:1px solid #bbf7d0;border-radius:999px;padding:6px 13px}
+  .rq-save[hidden]{display:none}
+  [data-theme="dark"] .rq-save{background:#0f2a1c;border-color:#1e5136;color:#79e0a6}

@@ -881,15 +881,120 @@
   /* ---------- résumé request form ---------- */
   var rqForm = document.getElementById('resumeForm');
   if (rqForm) {
-    /* Apps Script web app that appends a row to the council's private Sheet.
-       Replace with the deployed /exec URL. */
+    /* Apps Script web app that appends a row to the council's private Sheet. */
     var RQ_ENDPOINT = 'RESUME_ENDPOINT_PENDING';
+    var DRAFT_KEY = 'skp1-resume-draft';
 
     var rqErr = document.getElementById('rqErr');
     var rqErrList = document.getElementById('rqErrList');
     var rqDone = document.getElementById('rqDone');
     var rqFail = document.getElementById('rqFail');
     var rqSubmit = document.getElementById('rqSubmit');
+    var rqSave = document.getElementById('rqSave');
+
+    var REPS = {
+      educ:  { wrap:'repEduc',  tpl:'tplEduc',  min:1 },
+      work:  { wrap:'repWork',  tpl:'tplWork',  min:1 },
+      train: { wrap:'repTrain', tpl:'tplTrain', min:1 },
+      ref:   { wrap:'repRef',   tpl:'tplRef',   min:2 }
+    };
+
+    function addRow(kind, data){
+      var cfg = REPS[kind];
+      var wrap = document.getElementById(cfg.wrap);
+      var node = document.getElementById(cfg.tpl).content.firstElementChild.cloneNode(true);
+      if (data) {
+        node.querySelectorAll('[data-k]').forEach(function(f){
+          if (data[f.getAttribute('data-k')]) f.value = data[f.getAttribute('data-k')];
+        });
+      }
+      node.querySelector('.rep-del').addEventListener('click', function(){
+        node.remove();
+        if (!wrap.children.length) addRow(kind);
+        saveDraft();
+      });
+      wrap.appendChild(node);
+      return node;
+    }
+
+    document.querySelectorAll('.rep-add').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var row = addRow(btn.getAttribute('data-add'));
+        var first = row.querySelector('input,select,textarea');
+        if (first) first.focus();
+      });
+    });
+
+    /* "no work experience yet" hides the repeater rather than demanding entries */
+    var noWork = document.getElementById('rqNoWork');
+    var workWrap = document.getElementById('workWrap');
+    if (noWork) noWork.addEventListener('change', function(){
+      workWrap.hidden = noWork.checked;
+      saveDraft();
+    });
+
+    function readRep(kind){
+      var out = [];
+      document.getElementById(REPS[kind].wrap).querySelectorAll('.rep-item').forEach(function(item){
+        var o = {}, any = false;
+        item.querySelectorAll('[data-k]').forEach(function(f){
+          var v = (f.value || '').trim();
+          o[f.getAttribute('data-k')] = v;
+          if (v) any = true;
+        });
+        if (any) out.push(o);
+      });
+      return out;
+    }
+
+    function fmt(kind, rows){
+      return rows.map(function(r){
+        if (kind === 'educ')  return [r.school, r.level, r.taon, r.status].filter(Boolean).join(' — ');
+        if (kind === 'work')  return [r.posisyon, r.saan, r.kailan, r.ginawa].filter(Boolean).join(' — ');
+        if (kind === 'train') return [r.pangalan, r.saan, r.taon].filter(Boolean).join(' — ');
+        return [r.pangalan, r.posisyon, r.contact].filter(Boolean).join(' — ');
+      }).join('\n');
+    }
+
+    /* keep what they typed on their own device until it is sent */
+    function saveDraft(){
+      try {
+        var d = {
+          f: {}, educ: readRep('educ'), work: readRep('work'),
+          train: readRep('train'), ref: readRep('ref'),
+          noWork: noWork ? noWork.checked : false
+        };
+        ['pangalan','mobile','email','lugar','trabaho','availability','skills','wika','achievements']
+          .forEach(function(n){ if (rqForm[n]) d.f[n] = rqForm[n].value; });
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+        if (rqSave) { rqSave.hidden = false; rqSave.textContent = 'Naka-save sa device mo.'; }
+      } catch (e) {}
+    }
+    function loadDraft(){
+      var d = null;
+      try { d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null'); } catch (e) {}
+      if (!d) return false;
+      Object.keys(d.f || {}).forEach(function(n){ if (rqForm[n]) rqForm[n].value = d.f[n]; });
+      if (noWork && d.noWork) { noWork.checked = true; workWrap.hidden = true; }
+      ['educ','work','train','ref'].forEach(function(k){
+        (d[k] || []).forEach(function(row){ addRow(k, row); });
+      });
+      return true;
+    }
+    function clearDraft(){ try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+
+    var restored = loadDraft();
+    Object.keys(REPS).forEach(function(k){
+      var wrap = document.getElementById(REPS[k].wrap);
+      while (wrap.children.length < REPS[k].min) addRow(k);
+    });
+    if (restored && rqSave) { rqSave.hidden = false; rqSave.textContent = 'Ibinalik ang hindi mo pa naipadalang sagot.'; }
+
+    var saveTimer;
+    rqForm.addEventListener('input', function(){
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveDraft, 600);
+    });
 
     function rqSetErr(id, msg){
       var f = document.getElementById(id), slot = document.getElementById('e-' + id);
@@ -901,36 +1006,68 @@
     function rqValidate(){
       var out = [];
       function push(e){ if (e) out.push(e); }
-      push(rqSetErr('rqName', rqForm.pangalan.value.trim().length < 2 ? 'Ilagay ang pangalan na gusto mong nasa résumé.' : ''));
-      push(rqSetErr('rqEduc', rqForm.edukasyon.value.trim().length < 4 ? 'Ikuwento kahit maikli ang iyong pag-aaral.' : ''));
-      var em = rqForm.email.value.trim();
-      push(rqSetErr('rqEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) ? 'Ilagay ang wastong email address para mapadala ang draft.' : ''));
+      push(rqSetErr('rqName', rqForm.pangalan.value.trim().length < 2 ? 'Ilagay ang buong pangalan mo.' : ''));
+      var mob = rqForm.mobile.value.replace(/[^0-9]/g,'');
+      push(rqSetErr('rqMobile', mob.length < 10 ? 'Ilagay ang mobile number na may 11 digits.' : ''));
+      push(rqSetErr('rqEmail', !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(rqForm.email.value.trim()) ? 'Ilagay ang wastong email address.' : ''));
+      push(rqSetErr('rqArea', rqForm.lugar.value.trim().length < 3 ? 'Ilagay ang barangay at lungsod mo.' : ''));
+      push(rqSetErr('rqSkills', rqForm.skills.value.trim().length < 4 ? 'Maglagay kahit isa o dalawang bagay na kaya mong gawin.' : ''));
       push(rqSetErr('rqConsent', rqForm.pumayag.checked ? '' : 'Pakitiyak muna ito bago ipadala.'));
+      if (!readRep('educ').length) {
+        out.push({ id:'repEduc', msg:'Punan kahit isang school sa Edukasyon.' });
+      }
       return out;
     }
 
-    ['rqName','rqEduc','rqEmail','rqConsent'].forEach(function(id){
+    ['rqName','rqMobile','rqEmail','rqArea','rqSkills','rqConsent'].forEach(function(id){
       var el = document.getElementById(id);
       if (el) el.addEventListener('change', function(){
         if (el.getAttribute('aria-invalid') === 'true' || rqErr.getAttribute('data-open') === 'true') rqValidate();
       });
     });
 
-    function rqSummary(){
+    function payload(){
+      return {
+        pangalan: rqForm.pangalan.value.trim(),
+        mobile: rqForm.mobile.value.trim(),
+        email: rqForm.email.value.trim(),
+        lugar: rqForm.lugar.value.trim(),
+        trabaho: rqForm.trabaho.value.trim(),
+        availability: rqForm.availability.value,
+        edukasyon: fmt('educ', readRep('educ')),
+        karanasan: (noWork && noWork.checked) ? 'Wala pang karanasan sa trabaho' : fmt('work', readRep('work')),
+        training: fmt('train', readRep('train')),
+        skills: rqForm.skills.value.trim(),
+        wika: rqForm.wika.value.trim(),
+        achievements: rqForm.achievements.value.trim(),
+        reperens: fmt('ref', readRep('ref')),
+        pumayag: 'Oo'
+      };
+    }
+
+    function summaryText(){
+      var d = payload();
       return [
-        'REQUEST NG RÉSUMÉ — SK Pamplona Uno',
-        '',
-        'Pangalan sa résumé: ' + rqForm.pangalan.value.trim(),
-        'Target na trabaho: ' + (rqForm.trabaho.value.trim() || 'hindi pa sigurado'),
-        'Edukasyon: ' + rqForm.edukasyon.value.trim(),
-        'Mga nagawa at skills: ' + (rqForm.nagawa.value.trim() || 'wala pang nailagay'),
-        'Email para sa draft: ' + rqForm.email.value.trim()
+        'REQUEST NG RÉSUMÉ — SK Pamplona Uno', '',
+        'Pangalan: ' + d.pangalan,
+        'Mobile: ' + d.mobile,
+        'Email: ' + d.email,
+        'Lugar: ' + d.lugar,
+        'Target na trabaho: ' + (d.trabaho || 'hindi pa sigurado'),
+        'Puwedeng magsimula: ' + (d.availability || 'hindi nasagot'),
+        '', 'EDUKASYON', d.edukasyon || '-',
+        '', 'KARANASAN', d.karanasan || '-',
+        '', 'TRAINING AT CERTIFICATE', d.training || '-',
+        '', 'SKILLS', d.skills,
+        'Wika: ' + (d.wika || '-'),
+        '', 'ACHIEVEMENTS', d.achievements || '-',
+        '', 'REFERENCES', d.reperens || '-'
       ].join('\n');
     }
 
     rqForm.addEventListener('submit', function(e){
       e.preventDefault();
-      if (rqForm.website.value) return;           /* honeypot: silently drop bots */
+      if (rqForm.website.value) return;
       var errs = rqValidate();
       if (errs.length) {
         rqErrList.innerHTML = '';
@@ -940,8 +1077,9 @@
           a.addEventListener('click', function(ev){
             ev.preventDefault();
             var t = document.getElementById(er.id);
-            t.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
-            t.focus({ preventScroll:true });
+            var f = t.matches('input,select,textarea') ? t : t.querySelector('input,select,textarea');
+            (f || t).scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
+            if (f && f.focus) f.focus({ preventScroll:true });
           });
           li.appendChild(a); rqErrList.appendChild(li);
         });
@@ -953,39 +1091,37 @@
       rqSubmit.disabled = true;
       rqSubmit.textContent = 'Ipinapadala…';
 
-      var fd = new FormData();
-      fd.append('pangalan', rqForm.pangalan.value.trim());
-      fd.append('trabaho', rqForm.trabaho.value.trim());
-      fd.append('edukasyon', rqForm.edukasyon.value.trim());
-      fd.append('nagawa', rqForm.nagawa.value.trim());
-      fd.append('email', rqForm.email.value.trim());
-      fd.append('pumayag', 'Oo');
+      var d = payload(), fd = new FormData();
+      Object.keys(d).forEach(function(k){ fd.append(k, d[k]); });
 
-      function failed(isError){
+      function stop(isError){
         rqForm.hidden = true;
+        if (rqSave) rqSave.hidden = true;
         rqFail.hidden = false;
         rqFail.classList.toggle('is-error', !!isError);
         if (isError) {
           document.getElementById('rqFailTitle').textContent = 'Hindi naipadala ang request';
           document.getElementById('rqFailMsg').textContent = 'May problema sa koneksyon, pero nandito pa ang mga sagot mo. I-send ito sa amin gamit ang button sa ibaba, o subukan ulit mamaya.';
         }
-        document.getElementById('rqFailText').value = rqSummary();
+        document.getElementById('rqFailText').value = summaryText();
         document.getElementById('rqMail').href = 'mailto:sangguniangkabataanp1@gmail.com'
-          + '?subject=' + encodeURIComponent('Request ng résumé - ' + rqForm.pangalan.value.trim())
-          + '&body=' + encodeURIComponent(rqSummary());
+          + '?subject=' + encodeURIComponent('Request ng résumé - ' + d.pangalan)
+          + '&body=' + encodeURIComponent(summaryText());
         rqFail.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
       }
 
-      if (RQ_ENDPOINT.indexOf('http') !== 0) { failed(false); return; }
+      if (RQ_ENDPOINT.indexOf('http') !== 0) { stop(false); return; }
 
       fetch(RQ_ENDPOINT, { method:'POST', body: fd })
         .then(function(r){ if (!r.ok) throw new Error('bad status'); return r.text(); })
         .then(function(){
+          clearDraft();
           rqForm.hidden = true;
+          if (rqSave) rqSave.hidden = true;
           rqDone.hidden = false;
           rqDone.scrollIntoView({ block:'center', behavior: reduce ? 'auto' : 'smooth' });
         })
-        .catch(function(){ failed(true); });
+        .catch(function(){ stop(true); });
     });
 
     var rqCopy = document.getElementById('rqCopy');
